@@ -1,4 +1,6 @@
+<!-- site-address:launch:start -->
 ## [**🚀 Launch KneeUp Interactive Website**](https://bruce666-ppp.github.io/KneeUp/)
+<!-- site-address:launch:end -->
 
 # KneeUp — English Showcase
 
@@ -24,14 +26,14 @@ Calculations, thresholds, scenario keys, storage namespaces, JSON schemas, simul
 
 ## GitHub Pages
 
-Destination: [Bruce666-ppp/IDAT7212](https://github.com/Bruce666-ppp/IDAT7212).
+Destination: [Bruce666-ppp/KneeUp](https://github.com/Bruce666-ppp/KneeUp).
 
 1. Put this folder's contents at the root of `main`. Keep `index.html`, `.nojekyll`, `css/`, `js/`, `assets/`, `vendor/` and `meniscus/` together.
 2. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**.
 3. Choose **main** and **/ (root)**, then Save.
 4. Wait for the deployment and open the URL GitHub displays.
 
-After successful deployment, this repository's URL is `https://bruce666-ppp.github.io/KneeUp/`. Relative resource paths also support `/kneeup-english/` if the repository is renamed. The displayed address resolves the current deployment folder; QR images for both repository names are included.
+`site.config.json` defines the official public URL. The checked-in website QR, visitor link, sharing metadata, presentation links and launch link are generated from it. After an address change, run `npm ci`, `npm run build`, and `npm test`, then commit the generated files with the config change. GitHub Pages serves those static files from `main`; it needs no npm build step.
 
 For browser uploads, unzip the archive first. Uploading the ZIP itself does not publish its contents. GitHub's uploader accepts up to 100 files per batch and 25 MiB per file; preserve the folder tree when batching. See the official [upload guide](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) and [Pages source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
 
@@ -40,8 +42,8 @@ For browser uploads, unzip the archive first. Uploading the ZIP itself does not 
 Serve this directory over HTTP; `file://` commonly blocks modules/models. For example, run `python -m http.server 8080` here and open `http://localhost:8080/`.
 
 ```sh
-node js/ai/assist-engine.test.mjs
-node js/ai/pose-engine.test.mjs
+npm ci
+npm test
 ```
 
 Original internal test labels/comments are retained. See `docs/ENGLISH-LOCALISATION.md` and the JSON media manifests for scope, source hashes and editing provenance.

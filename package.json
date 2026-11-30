@@ -1,0 +1,15 @@
+{
+  "name": "kneeup-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/sync-site-address.mjs",
+    "test": "node scripts/sync-site-address.mjs --check && node js/ai/assist-engine.test.mjs && node js/ai/pose-engine.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/poppins": "5.3.0",
+    "jsqr": "1.4.0",
+    "opentype.js": "2.0.0",
+    "qrcode": "1.5.4"
+  }
+}

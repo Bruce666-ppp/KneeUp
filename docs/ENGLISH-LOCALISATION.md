@@ -15,7 +15,7 @@ The app's Training Game route retains its original entry card; the complete game
 - The 55-second video retains 1× timing, 30 fps, original footage and the original AAC audio stream. Only the duplicate Chinese logo alias is removed.
 - The linked three-minute release video has an English edition and captions. Original frames, cuts, graphics and hardware footage are retained beneath text-region overlays. Chinese synthetic narration is replaced by the installed Microsoft Zira Desktop English voice at its default rate, without speed/pitch changes or voice cloning. Its software screenshots are labelled historical, not current-site functions.
 - An unused mould photograph has an English stationery-label edition; only the label was composited, leaving the technical evidence unchanged.
-- QR codes target this owner's repository, with an alternate for `/kneeup-english/`.
+- The website access QR codes and presentation links use the official URL in `site.config.json`. The root URL is encoded in both the home page QR and slide 19.
 
 Unlinked original media remain as provenance. The website references English editions. JSON manifests retain translation boxes, source hashes and editing methods. Small text in legacy screenshots retains the original compact layout; editable translation source is supplied.
 
