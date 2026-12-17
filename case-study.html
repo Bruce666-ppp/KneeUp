@@ -2,181 +2,247 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f1efe8">
-  <meta name="description" content="KneeUp — an independent collaborative design and engineering project exploring pneumatic wearable feedback.">
-  <title>KneeUp — Wearable Feedback, Made Physical</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0C0E">
+  <meta name="description" content="KneeUp — a pneumatic wearable prototype exploring sensing, physical feedback and movement interaction.">
+  <title>KneeUp · Interactive Case Study</title>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/landing.css">
   <style>
-    :root{--paper:#f1efe8;--paper2:#e7e4da;--ink:#1c211f;--muted:#676d68;--line:#b9bcb4;--accent:#db5b35;--green:#657364;--white:#fff;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif;--max:1320px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--accent)}img{display:block;width:100%;height:auto}button{font:inherit;color:inherit}.wrap{width:min(var(--max),calc(100% - 64px));margin-inline:auto}.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;background:rgba(241,239,232,.94);backdrop-filter:blur(12px)}.brand{font-weight:800;letter-spacing:-.04em;text-decoration:none;font-size:20px}.brand sup{font-size:9px;letter-spacing:.14em;color:var(--accent);margin-left:6px}.nav{display:flex;align-items:center;gap:24px}.nav a{font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}.nav .nav-cta{border:1px solid var(--ink);padding:9px 13px}.menu-toggle{display:none;border:0;background:transparent;font-size:13px;padding:10px}.hero{padding:76px 0 56px;border-bottom:1px solid var(--ink)}.eyebrow,.kicker{font-size:11px;line-height:1.3;letter-spacing:.15em;text-transform:uppercase;color:var(--green);font-weight:700}.hero-grid{display:grid;grid-template-columns:.94fr 1.06fr;align-items:end;gap:54px}.hero h1{font:clamp(68px,11vw,154px)/.82 var(--serif);letter-spacing:-.075em;margin:28px 0 24px;max-width:700px}.hero h1 span{display:block;color:var(--accent);font-style:italic}.hero-deck{font-size:clamp(18px,2vw,23px);line-height:1.38;max-width:510px;letter-spacing:-.025em}.hero-meta{display:flex;gap:20px;flex-wrap:wrap;margin-top:34px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.hero-meta span{border-top:1px solid var(--line);padding-top:9px}.hero-visual{position:relative;background:#d5d4cc;min-height:410px;overflow:hidden}.hero-visual img{height:100%;min-height:410px;object-fit:cover;object-position:center 48%;filter:saturate(.82)}.image-note{position:absolute;bottom:12px;left:12px;background:var(--paper);padding:7px 10px;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.hero-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:28px}.hero-bottom p{margin:0;color:var(--muted);font-size:13px;max-width:580px}.jump{font-size:11px;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
-    section{padding:104px 0;border-bottom:1px solid var(--ink)}.section-head{display:grid;grid-template-columns:1fr 2fr;gap:44px;margin-bottom:48px}.section-index{font:13px var(--serif);color:var(--accent);padding-top:5px}.section-head h2{font:clamp(40px,6vw,78px)/.96 var(--serif);letter-spacing:-.06em;margin:0;max-width:850px}.section-head h2 em{color:var(--green);font-weight:400}.intro-columns{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:start}.lead-copy{font:clamp(21px,2.6vw,32px)/1.3 var(--serif);letter-spacing:-.025em;margin:0}.small-copy{font-size:14px;color:var(--muted);max-width:560px}.research-box{border-top:1px solid var(--line);padding-top:16px;margin-top:32px}.research-box h3{font-size:11px;text-transform:uppercase;letter-spacing:.14em;margin:0 0 10px}.research-box p{font-size:14px;color:var(--muted);margin:0}.evidence-tag{display:inline-block;color:var(--accent);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:8px}.question-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:58px}.question{border-top:1px solid var(--ink);padding-top:13px}.question .num{font:italic 22px var(--serif);color:var(--accent)}.question h3{font:24px/1.05 var(--serif);letter-spacing:-.04em;margin:20px 0 10px}.question p{font-size:13px;color:var(--muted);margin:0;max-width:320px}
-    .image-pair{display:grid;grid-template-columns:1.08fr .92fr;gap:14px;align-items:stretch}.figure{margin:0;position:relative;background:var(--paper2);min-height:300px}.figure img{height:100%;min-height:300px;object-fit:cover}.figure figcaption{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:11px 0}.figure-large img{object-position:center}.architecture{display:grid;grid-template-columns:.78fr 1.22fr;gap:60px;margin-top:78px;align-items:start}.architecture h3{font:clamp(32px,4vw,48px)/.98 var(--serif);letter-spacing:-.05em;margin:10px 0 16px}.architecture p{font-size:14px;color:var(--muted)}.arch-list{border-top:1px solid var(--ink)}.arch-row{display:grid;grid-template-columns:34px 1fr 1.15fr;gap:12px;padding:17px 0;border-bottom:1px solid var(--line);align-items:baseline}.arch-row .n{font:italic 18px var(--serif);color:var(--accent)}.arch-row b{font:20px var(--serif);font-weight:400}.arch-row span:last-child{font-size:12px;color:var(--muted)}
-    .cycle{background:var(--ink);color:var(--paper);padding:80px 0 88px}.cycle .eyebrow{color:#d8876e}.cycle .section-head{margin-bottom:30px}.cycle .section-index{color:#d8876e}.cycle h2{color:var(--paper)}.cycle-intro{display:flex;justify-content:space-between;gap:28px;align-items:start;margin-bottom:38px}.cycle-intro p{max-width:520px;color:#c4c7c0;font-size:13px;margin:0}.sim-label{border:1px solid #707770;color:#e3a18c;padding:8px 10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.cycle-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid #6e756d}.cycle-track:before{content:"";position:absolute;top:-3px;left:0;width:var(--progress,0%);height:5px;background:var(--accent);transition:width .45s ease}.cycle-step{position:relative;text-align:left;padding:25px 16px 20px 0;border:0;background:transparent;color:var(--paper);cursor:pointer;min-height:160px}.cycle-step:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border:1px solid var(--paper);border-radius:50%;background:var(--ink);transition:background .2s,transform .2s}.cycle-step.is-active:before,.cycle-step.is-done:before{background:var(--accent);border-color:var(--accent);transform:scale(1.15)}.cycle-step .step-no{font-size:10px;letter-spacing:.14em;color:#aab0a7}.cycle-step strong{display:block;font:24px/1.05 var(--serif);margin:18px 0 8px;font-weight:400}.cycle-step small{display:block;color:#aeb4ab;font-size:11px;max-width:190px}.cycle-detail{display:grid;grid-template-columns:1fr auto;align-items:center;border-top:1px solid #6e756d;padding:19px 0 0;gap:20px;min-height:62px}.cycle-detail p{margin:0;font-size:13px;color:#d5d8d1}.cycle-controls{display:flex;gap:8px}.control{background:transparent;color:var(--paper);border:1px solid #737a72;padding:10px 14px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}.control:hover,.control:focus-visible{border-color:var(--accent);outline:none}.cycle-foot{margin-top:24px;font-size:10px;color:#aeb4ab;letter-spacing:.06em}
-    .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}.work-copy h3{font:clamp(34px,5vw,58px)/.94 var(--serif);letter-spacing:-.055em;margin:9px 0 18px}.work-copy p{font-size:14px;color:var(--muted);max-width:490px}.link-list{margin-top:28px;border-top:1px solid var(--ink)}.link-list a{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none;font:20px var(--serif)}.link-list a span:last-child{color:var(--accent);font:16px var(--sans)}.work-media img{aspect-ratio:5/4;object-fit:cover}.limits{display:grid;grid-template-columns:1fr 1fr;gap:56px}.limit-list{border-top:1px solid var(--ink)}.limit-row{display:grid;grid-template-columns:32px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}.limit-row i{font:italic 17px var(--serif);color:var(--accent)}.limit-row p{margin:0;font-size:13px;color:var(--muted)}.limit-row b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}.credits{background:var(--paper2);padding:20px 22px;border-left:3px solid var(--green);font-size:13px;color:var(--muted)}.credits strong{color:var(--ink)}
-    .tour{background:#dfe1d7}.tour h2{max-width:900px}.tour-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:54px}.tour-info{border-top:1px solid var(--ink);padding-top:16px}.tour-info p{font-size:13px;color:var(--muted)}.tour-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.tour-current{font:clamp(28px,4vw,46px)/1 var(--serif);letter-spacing:-.04em;margin:10px 0 18px}.tour-script{font:clamp(17px,2vw,22px)/1.4 var(--serif);min-height:155px;max-width:760px}.tour-progress{height:2px;background:#b7bbb1;margin:24px 0 12px}.tour-progress span{display:block;width:0;height:100%;background:var(--accent);transition:width .2s linear}.tour-status{display:flex;justify-content:space-between;gap:20px;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}.tour-chapters{display:flex;gap:5px;margin-top:20px}.tour-chapters button{flex:1;text-align:left;border:0;border-top:1px solid #aeb3a9;background:transparent;padding:9px 4px;cursor:pointer;font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.tour-chapters button.is-active{border-color:var(--accent);color:var(--ink)}
-    footer{padding:38px 0 48px}.footer-top{display:flex;justify-content:space-between;gap:30px;align-items:start}.footer-top p{max-width:600px;color:var(--muted);font-size:12px;margin:0}.footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:14px;margin-top:35px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}.reveal.is-visible{opacity:1;transform:none}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-    @media(max-width:850px){.wrap{width:min(var(--max),calc(100% - 36px))}.nav{gap:12px}.nav-links{display:none;position:absolute;top:67px;left:0;right:0;padding:16px 18px 20px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.nav-links.open{display:flex}.menu-toggle{display:block}.hero-grid,.intro-columns,.architecture,.work-grid,.limits,.tour-layout{grid-template-columns:1fr;gap:32px}.hero{padding-top:52px}.hero h1{font-size:clamp(72px,17vw,130px)}.hero-visual,.hero-visual img{min-height:330px}.hero-bottom{align-items:flex-start;flex-direction:column}.section-head{grid-template-columns:1fr;gap:10px}.section-head h2{font-size:clamp(42px,10vw,70px)}section{padding:74px 0}.question-grid{grid-template-columns:1fr;gap:24px}.question{display:grid;grid-template-columns:34px 1fr;column-gap:10px}.question h3{margin:0 0 8px}.question p{grid-column:2}.image-pair{grid-template-columns:1fr}.figure,.figure img{min-height:230px}.cycle-track{grid-template-columns:1fr;border-top:0;border-left:1px solid #6e756d;margin-left:6px}.cycle-track:before{top:0;bottom:auto;left:-3px;width:5px;height:var(--progress,0%);transition:height .45s ease}.cycle-step{min-height:0;padding:4px 8px 26px 24px}.cycle-step:before{top:4px;left:-7px}.cycle-step strong{margin:5px 0}.cycle-step small{max-width:none}.cycle-detail{grid-template-columns:1fr}.cycle-controls{justify-content:flex-start}.cycle-intro{flex-direction:column}.tour-chapters{display:grid;grid-template-columns:repeat(2,1fr)}.footer-top,.footer-bottom{flex-direction:column}.arch-row{grid-template-columns:28px 1fr}.arch-row span:last-child{grid-column:2}.hero-meta{gap:12px}.cycle{padding:65px 0}}
+    html:lang(en){scroll-padding-top:76px}
+    .case-page section{scroll-margin-top:76px}
+    .case-page .section-title{margin:10px 0 18px}
+    .case-page .section-lead{font-family:var(--font-display);font-size:clamp(1.12rem,2.5vw,1.45rem);line-height:1.45;color:var(--ink-dim);max-width:68ch}
+    .case-page .case-nav-current{color:var(--ink);background:var(--accent-mist);border-color:var(--line)}
+    .case-page .hero-copy h1{margin:14px 0 12px}
+    .case-page .hero-tagline{max-width:58ch}
+    .case-page .hero-media img{width:100%;border-radius:var(--radius);border:1px solid var(--line);filter:saturate(.88) hue-rotate(-16deg) contrast(1.04) brightness(.92);background:var(--panel)}
+    .case-page .media-caption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:9px;font-family:var(--font-mono);font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+    .case-page .meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .case-page .research-grid,.case-page .future-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+    .case-page .research-card{display:flex;flex-direction:column;gap:9px;min-height:190px}
+    .case-page .research-card h3{font-size:1.05rem;color:var(--accent);margin:0}
+    .case-page .research-card p{font-size:.9rem;color:var(--ink-dim)}
+    .case-page .evidence-note{margin-top:24px;padding:16px 18px;border-left:2px solid var(--accent);background:var(--accent-mist);border-radius:0 10px 10px 0;color:var(--ink-dim);font-size:.9rem}
+    .case-page .evidence-note strong{color:var(--ink)}
+    .case-page .media-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;margin-top:28px;align-items:stretch}
+    .case-page .asset-figure{margin:0;min-width:0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+    .case-page .asset-figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border:1px solid var(--line);border-radius:10px;background:var(--bg-1);filter:saturate(.92) hue-rotate(-12deg) contrast(1.03) brightness(.9)}
+    .case-page .asset-figure figcaption{padding:10px 5px 0;color:var(--muted);font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em}
+    .case-page .architecture{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;margin-top:32px;align-items:start}
+    .case-page .architecture-copy{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+    .case-page .architecture-copy h3{font-size:1.25rem;margin:10px 0}
+    .case-page .architecture-copy p{font-size:.88rem;color:var(--ink-dim)}
+    .case-page .arch-list{border-top:1px solid var(--line)}
+    .case-page .arch-row{display:grid;grid-template-columns:34px 1fr 1.2fr;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+    .case-page .arch-row .num{font-family:var(--font-mono);font-size:.72rem;color:var(--accent)}
+    .case-page .arch-row strong{font-family:var(--font-display);font-size:.96rem}
+    .case-page .arch-row span:last-child{font-size:.8rem;color:var(--muted)}
+    .case-page .cycle-wrap{background:var(--bg-1);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:28px}
+    .case-page .cycle-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:22px}
+    .case-page .cycle-head p{font-size:.85rem;color:var(--ink-dim);max-width:65ch;margin:0}
+    .case-page .cycle-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;position:relative}
+    .case-page .cycle-step{position:relative;min-height:152px;text-align:left;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink-dim);cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+    .case-page .cycle-step:hover{border-color:var(--accent);transform:translateY(-2px)}
+    .case-page .cycle-step:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .case-page .cycle-step.is-active{border-color:var(--accent);background:var(--accent-mist)}
+    .case-page .cycle-step .num{font-family:var(--font-mono);font-size:.65rem;letter-spacing:.1em;color:var(--muted)}
+    .case-page .cycle-step strong{display:block;font-family:var(--font-display);font-size:.98rem;line-height:1.3;color:var(--ink);margin:18px 0 6px}
+    .case-page .cycle-step small{display:block;font-size:.73rem;color:var(--muted);line-height:1.45}
+    .case-page .cycle-readout{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+    .case-page .cycle-readout p{font-size:.82rem;color:var(--ink-dim);margin:0}
+    .case-page .cycle-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .case-page .cycle-foot{margin:14px 0 0;font-family:var(--font-mono);font-size:.68rem;color:var(--muted)}
+    .case-page .link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+    .case-page .project-link{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:68px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);font-family:var(--font-display);font-size:1rem;color:var(--ink);text-decoration:none}
+    .case-page .project-link span:last-child{color:var(--accent);font-size:1.1rem}
+    .case-page .project-link:hover{border-color:var(--accent);background:var(--accent-mist);text-decoration:none}
+    .case-page .limit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+    .case-page .limit-list{border-top:1px solid var(--line)}
+    .case-page .limit-row{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .case-page .limit-row .num{font-family:var(--font-mono);font-size:.7rem;color:var(--accent)}
+    .case-page .limit-row p{margin:0;font-size:.84rem;color:var(--ink-dim)}
+    .case-page .limit-row strong{display:block;color:var(--ink);font-size:.9rem;margin-bottom:3px}
+    .case-page .credits{margin-top:20px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink-dim);font-size:.82rem}
+    .case-page .tour-box{margin-top:28px}
+    .case-page .tour-top{display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}
+    .case-page .tour-script{font-family:var(--font-display);font-size:clamp(1.05rem,2vw,1.35rem);color:var(--ink-dim);line-height:1.55;min-height:120px;margin:18px 0}
+    .case-page .tour-title{font-size:1.1rem;margin:12px 0 0;color:var(--ink)}
+    .case-page .tour-progress{height:4px;background:var(--bg-1);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:18px 0 10px}
+    .case-page .tour-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s linear}
+    .case-page .tour-status{display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-family:var(--font-mono);font-size:.68rem}
+    .case-page .tour-chapters{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+    .case-page .tour-chapters button{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--muted);padding:7px 12px;font-family:var(--font-mono);font-size:.65rem;cursor:pointer}
+    .case-page .tour-chapters button:hover,.case-page .tour-chapters button.is-active{color:var(--ink);border-color:var(--accent);background:var(--accent-mist)}
+    .case-page .footer-meta{margin-top:18px}
+    @media(max-width:980px){.case-page .cycle-steps{grid-template-columns:repeat(2,1fr)}.case-page .research-grid,.case-page .link-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:767px){.case-page .research-grid,.case-page .link-grid,.case-page .media-grid,.case-page .architecture,.case-page .limit-grid{grid-template-columns:minmax(0,1fr)}.case-page .cycle-head{flex-direction:column}.case-page .cycle-steps{grid-template-columns:1fr}.case-page .cycle-step{min-height:0}.case-page .arch-row{grid-template-columns:28px 1fr}.case-page .arch-row span:last-child{grid-column:2}.case-page .cycle-wrap{padding:16px}.case-page .cycle-actions{width:100%}.case-page .cycle-actions .btn{width:auto;flex:1}.case-page .tour-chapters{display:grid;grid-template-columns:1fr 1fr}.case-page .tour-chapters button{min-height:40px}}
   </style>
 </head>
 <body>
-  <header class="topbar wrap" aria-label="KneeUp case study navigation">
-    <a class="brand" href="#top">KneeUp<sup>CASE STUDY</sup></a>
-    <nav class="nav nav-links" id="site-nav" aria-label="Primary navigation">
-      <a href="#question">Research</a><a href="#system">System</a><a href="#cycle">Interaction</a><a href="#limits">Limits</a><a href="#tour" class="nav-cta">2-minute tour ↗</a>
-    </nav>
-    <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">MENU +</button>
+  <header class="site-nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">KneeUp <span class="brand-cn"></span></a>
+      <nav class="nav-chips" aria-label="Case study navigation">
+        <a href="#research">Research</a><a href="#hardware">Hardware</a><a href="#interaction">Interaction</a><a href="#limits">Limits</a><a href="#tour">Interview tour</a>
+      </nav>
+      <a class="btn nav-cta" href="./demo.html#demo">Try Demo</a>
+    </div>
   </header>
-  <main id="top">
-    <section class="hero wrap" aria-labelledby="page-title">
+  <main class="case-page">
+    <section id="hero" class="container">
       <div class="hero-grid">
-        <div>
-          <p class="eyebrow">Independent collaborative design &amp; engineering · Wearable systems</p>
-          <h1 id="page-title">Feedback,<span>made physical.</span></h1>
-          <p class="hero-deck">KneeUp explores a simple question: how might a wearable translate sensed movement into a physical, pneumatic response?</p>
-          <div class="hero-meta"><span>Physical computing</span><span>Wearable interaction</span><span>Pneumatic actuation</span></div>
+        <div class="hero-copy">
+          <p class="eyebrow">Independent collaborative design &amp; engineering</p>
+          <h1>KneeUp</h1>
+          <p class="hero-tagline">Support you feel. Feedback you can act on.</p>
+          <p class="lead">A pneumatic wearable prototype exploring the connection between muscle sensing, wearable interaction and physical feedback.</p>
+          <div class="hero-cta"><a class="btn" href="#interaction">Explore the interaction</a><a class="btn ghost" href="./3d.html">Open 3D Laboratory</a></div>
+          <div class="hero-badges"><span class="ku-chip">PHYSICAL COMPUTING</span><span class="ku-chip">WEARABLE INTERACTION</span><span class="ku-chip">PNEUMATIC ACTUATION</span></div>
         </div>
-        <figure class="hero-visual">
-          <img src="assets/hw/render_wearing.jpg" alt="KneeUp wearable brace concept render, shown worn on a leg" fetchpriority="high">
-          <figcaption class="image-note">Concept render · Existing project asset</figcaption>
+        <figure class="hero-media">
+          <img src="./assets/hw/render_wearing.jpg" alt="KneeUp wearable brace concept render">
+          <span class="nomed-badge">CAD render · Design concept</span>
+          <figcaption class="media-caption"><span>Existing project image</span><span>KneeUp · Wearable prototype</span></figcaption>
         </figure>
       </div>
-      <div class="hero-bottom"><p>A design and engineering prototype combining a wearable brace, muscle sensing and pneumatic air cells. This page separates documented bench work from simulated browser interactions.</p><a class="jump" href="#question">Explore the case study ↓</a></div>
     </section>
 
-    <section id="question" class="wrap">
-      <div class="section-head"><span class="section-index">01 / Research frame</span><h2>Start with the question.<br><em>Be precise about the evidence.</em></h2></div>
-      <div class="intro-columns">
-        <div><p class="lead-copy">Can a wearable make movement feedback tangible—without pretending a prototype is already a proven intervention?</p>
-          <div class="research-box"><span class="evidence-tag">Project positioning · not a study result</span><p>The existing KneeUp showcase positions independently mobile adults aged 60–75 as a target audience. That is a design brief, not evidence from a documented participant study.</p></div>
+    <section id="research" class="alt">
+      <div class="container">
+        <p class="eyebrow">01 · Research frame</p>
+        <h2 class="section-title">Start with a design question.</h2>
+        <p class="section-lead">How might a wearable translate sensed movement into a physical pneumatic response—and make the response understandable?</p>
+        <div class="research-grid">
+          <article class="card research-card"><span class="ku-chip">PROJECT POSITIONING</span><h3>Target context</h3><p>The existing showcase positions independently mobile adults aged 60–75 as the intended audience. This is the project's current positioning, not a finding from a documented participant study.</p></article>
+          <article class="card research-card"><span class="ku-chip">DESIGN HYPOTHESIS</span><h3>Make the signal legible</h3><p>People should be able to understand what the system sensed and what it is doing. This hypothesis needs participant research and usability testing.</p></article>
+          <article class="card research-card"><span class="ku-chip">DESIGN HYPOTHESIS</span><h3>Keep evidence visible</h3><p>Clearly distinguish bench demonstrations, simulated browser input and unverified end-to-end behavior in the product and interface.</p></article>
         </div>
-        <div><p class="small-copy">The project connects sensing, pneumatic actuation and a browser-based demonstration. The current source material inspected for this case study does not document participant recruitment, study methods, interview findings or validated outcome measures. No quotes, preferences or efficacy results are inferred here.</p>
-          <div class="research-box"><h3>Evidence boundary</h3><p>Research opportunity: validate the target context with participants, then study comfort, interpretability and perceived control before making outcome claims.</p></div>
-        </div>
-      </div>
-      <div class="question-grid" aria-label="Design hypotheses to validate">
-        <article class="question"><span class="num">01</span><div><h3>Make the signal legible</h3><p>Design hypothesis: people should be able to tell what the system sensed and what it is doing. Validate comprehension with users.</p></div></article>
-        <article class="question"><span class="num">02</span><div><h3>Connect sensation to intent</h3><p>Design hypothesis: physical feedback may be more interpretable when its timing and meaning are clear. Test rather than assume.</p></div></article>
-        <article class="question"><span class="num">03</span><div><h3>Keep uncertainty visible</h3><p>Separate bench-tested components, simulated signals and unverified end-to-end behavior in both product and interface.</p></div></article>
+        <p class="evidence-note"><strong>Research transparency:</strong> The source materials inspected for this page do not document participant recruitment, study methods, interview findings or validated outcome measures. No user quotes, preferences or efficacy results are inferred.</p>
       </div>
     </section>
 
-    <section id="system" class="wrap">
-      <div class="section-head"><span class="section-index">02 / Product &amp; hardware</span><h2>One wearable.<br><em>Several layers of feedback.</em></h2></div>
-      <div class="image-pair">
-        <figure class="figure figure-large"><img src="assets/hw/render_exploded.jpg" alt="Exploded KneeUp product render showing wearable components" loading="lazy"><figcaption>Exploded view · Existing CAD render</figcaption></figure>
-        <figure class="figure"><img src="assets/hw/prototype_integration.jpg" alt="KneeUp physical prototype with integrated components" loading="lazy"><figcaption>Prototype integration · Existing project photograph</figcaption></figure>
-      </div>
-      <div class="architecture">
-        <div><span class="eyebrow">System architecture</span><h3>From signal to physical response.</h3><p>The sequence below summarizes the intended interaction. Bench demonstrations of sensing and air-cell integration are documented in the project; the full chain is not shown as a validated live system.</p></div>
-        <div class="arch-list" aria-label="Hardware architecture layers">
-          <div class="arch-row"><span class="n">01</span><b>Sense</b><span>sEMG prototype reported as bench-demonstrated; the web sensor demo uses simulated data.</span></div>
-          <div class="arch-row"><span class="n">02</span><b>Interpret</b><span>Movement and signal interpretation are represented in the browser; hardware-to-web integration is not validated.</span></div>
-          <div class="arch-row"><span class="n">03</span><b>Actuate</b><span>Air-cell array bench integration is documented; the online demo does not drive the physical brace.</span></div>
-          <div class="arch-row"><span class="n">04</span><b>Respond &amp; reset</b><span>Inflation, felt feedback and deflation are shown below as an interaction concept, not a measured hardware trace.</span></div>
+    <section id="hardware">
+      <div class="container">
+        <p class="eyebrow">02 · Product &amp; hardware</p>
+        <h2 class="section-title">A wearable system, layer by layer.</h2>
+        <p class="lead">KneeUp brings a brace, sensing concepts and pneumatic air cells into one design exploration.</p>
+        <div class="media-grid">
+          <figure class="asset-figure"><img src="./assets/hw/render_exploded.jpg" alt="Exploded KneeUp product render" loading="lazy"><figcaption>Exploded view · Existing CAD render</figcaption></figure>
+          <figure class="asset-figure"><img src="./assets/hw/prototype_integration.jpg" alt="KneeUp physical prototype integration" loading="lazy"><figcaption>Prototype integration · Existing project photograph</figcaption></figure>
         </div>
-      </div>
-    </section>
-
-    <section id="cycle" class="cycle" aria-labelledby="cycle-title">
-      <div class="wrap">
-        <div class="section-head"><span class="section-index">03 / Interactive sequence</span><h2 id="cycle-title">Sense. Inflate.<br><em>Feel. Release.</em></h2></div>
-        <div class="cycle-intro"><p>Step through the proposed feedback sequence. The animation illustrates timing and state changes only: it reads no sensor, controls no pump and makes no claim about measured pressure or response.</p><span class="sim-label">Illustrative simulation · No live signals</span></div>
-        <div class="cycle-track" id="cycle-track" style="--progress:0%" role="group" aria-label="Illustrative wearable interaction sequence">
-          <button class="cycle-step is-active" data-stage="0"><span class="step-no">STAGE 01</span><strong>Sensing</strong><small>Movement or muscle signal enters the concept loop.</small></button>
-          <button class="cycle-step" data-stage="1"><span class="step-no">STAGE 02</span><strong>Interpret</strong><small>A controller decision is represented—not connected here.</small></button>
-          <button class="cycle-step" data-stage="2"><span class="step-no">STAGE 03</span><strong>Inflation</strong><small>Air-cell expansion is shown as an intended response.</small></button>
-          <button class="cycle-step" data-stage="3"><span class="step-no">STAGE 04</span><strong>Physical feedback</strong><small>A wearable cue is the design proposition to evaluate.</small></button>
-          <button class="cycle-step" data-stage="4"><span class="step-no">STAGE 05</span><strong>Deflation / reset</strong><small>Conceptual return to ready state; mechanism not validated.</small></button>
-        </div>
-        <div class="cycle-detail"><p id="cycle-description" aria-live="polite">Illustrative state 1 of 5 — sensing. No sensor is connected to this page.</p><div class="cycle-controls"><button class="control" id="cycle-play" type="button">Play sequence</button><button class="control" id="cycle-reset" type="button">Reset</button></div></div>
-        <p class="cycle-foot">Source distinction: the project describes a bench sEMG prototype and bench-integrated air-cell array; real-time Arduino-to-website integration is not implemented or validated.</p>
-      </div>
-    </section>
-
-    <section class="wrap" id="explore">
-      <div class="section-head"><span class="section-index">04 / Explore the prototype</span><h2>Move from this story<br><em>into the working demos.</em></h2></div>
-      <div class="work-grid">
-        <div class="work-copy"><span class="eyebrow">Existing project pages · unchanged</span><h3>See the product from more than one angle.</h3><p>These links lead to the original project experiences. Their behavior and files are untouched by this case-study addition.</p>
-          <div class="link-list"><a href="3d.html"><span>3D exploration laboratory</span><span aria-hidden="true">↗</span></a><a href="demo.html#demo"><span>Interactive movement demo</span><span aria-hidden="true">↗</span></a><a href="apps.html"><span>App ecosystem</span><span aria-hidden="true">↗</span></a></div>
-        </div>
-        <figure class="work-media"><img src="assets/hw/pneumatic_system_assembly.jpg" alt="Pneumatic air-cell and tubing assembly from the KneeUp project" loading="lazy"><figcaption class="small-copy">Pneumatic system assembly · Existing project photograph</figcaption></figure>
-      </div>
-    </section>
-
-    <section id="limits" class="wrap">
-      <div class="section-head"><span class="section-index">05 / Limits &amp; next questions</span><h2>What is built matters.<br><em>What is not yet known matters too.</em></h2></div>
-      <div class="limits">
-        <div class="limit-list" aria-label="Current limitations">
-          <div class="limit-row"><i>01</i><p><b>No validated live connection</b>The web sensor demonstration uses simulated data; Arduino-to-website integration is not implemented or validated.</p></div>
-          <div class="limit-row"><i>02</i><p><b>Bench evidence has a boundary</b>Bench demonstrations of sensing and air-cell integration do not establish end-to-end wearable performance.</p></div>
-          <div class="limit-row"><i>03</i><p><b>No participant findings presented</b>The source materials inspected here do not document a user study or validated comfort, usability or efficacy measures.</p></div>
-          <div class="limit-row"><i>04</i><p><b>Prototype, not a medical device</b>No diagnosis, treatment, rehabilitation or prevention claims are made.</p></div>
-        </div>
-        <div>
-          <span class="eyebrow">Future research opportunities</span>
-          <div class="limit-list">
-            <div class="limit-row"><i>→</i><p><b>Study the interaction</b>Test whether intended users understand when, why and how the wearable responds.</p></div>
-            <div class="limit-row"><i>→</i><p><b>Characterize the physical response</b>Measure repeatability and comfort across controlled bench conditions before drawing performance conclusions.</p></div>
-            <div class="limit-row"><i>→</i><p><b>Evaluate the whole loop</b>Only after safe integration, assess sensing-to-feedback latency, reliability and user interpretation.</p></div>
+        <div class="architecture">
+          <div class="architecture-copy"><span class="eyebrow">Architecture</span><h3>From signal to physical response.</h3><p>This summary separates what the project documents from the unvalidated live connection. It does not imply that the website is controlling the brace.</p></div>
+          <div class="arch-list" aria-label="Hardware architecture stages">
+            <div class="arch-row"><span class="num">01</span><strong>Sense</strong><span>sEMG prototype reported as bench-demonstrated; the web sensor demo uses simulated data.</span></div>
+            <div class="arch-row"><span class="num">02</span><strong>Interpret</strong><span>Movement and signal interpretation are represented in-browser; hardware-to-web integration is not validated.</span></div>
+            <div class="arch-row"><span class="num">03</span><strong>Actuate</strong><span>Air-cell array bench integration is documented; the online demo does not drive the physical brace.</span></div>
+            <div class="arch-row"><span class="num">04</span><strong>Respond &amp; reset</strong><span>Inflation, physical feedback and deflation below are an illustrative concept, not a validated sequence.</span></div>
           </div>
-          <p class="credits"><strong>Attribution from the existing source:</strong> Boyang Wan — Industrial Design; the project is credited to Team Free Will. The current source does not itemize every collaborator’s personal contribution, so this page does not assign undocumented roles.</p>
         </div>
       </div>
     </section>
 
-    <section id="tour" class="tour">
-      <div class="wrap">
-        <div class="section-head"><span class="section-index">06 / Interview mode · 02:00</span><h2>A concise guided tour for an academic interview.</h2></div>
-        <div class="tour-layout">
-          <div class="tour-info"><span class="eyebrow">Five chapters · two minutes total</span><p>Start the timer to move through the talk track, or select a chapter to jump directly. The script is written to distinguish design intent from tested evidence.</p><div class="tour-buttons"><button class="control" id="tour-start" type="button">Start tour</button><button class="control" id="tour-pause" type="button">Pause</button><button class="control" id="tour-reset" type="button">Restart</button></div></div>
+    <section id="interaction" class="alt">
+      <div class="container">
+        <p class="eyebrow">03 · Interactive sequence</p>
+        <h2 class="section-title">Sense. Inflate. Feel. Reset.</h2>
+        <div class="cycle-wrap">
+          <div class="cycle-head"><p>Step through the proposed feedback sequence. This animation illustrates states only: it reads no sensor, controls no pump and reports no measured pressure or response.</p><span class="ku-chip sim">SIMULATED · Illustrative sequence</span></div>
+          <div class="cycle-steps" id="cycle-track" role="group" aria-label="Illustrative wearable interaction sequence">
+            <button class="cycle-step is-active" data-stage="0"><span class="num">STAGE 01</span><strong>Sensing</strong><small>Movement or muscle signal enters the concept loop.</small></button>
+            <button class="cycle-step" data-stage="1"><span class="num">STAGE 02</span><strong>Interpret</strong><small>A system decision is represented—not connected here.</small></button>
+            <button class="cycle-step" data-stage="2"><span class="num">STAGE 03</span><strong>Inflation</strong><small>Air-cell expansion is shown as an intended response.</small></button>
+            <button class="cycle-step" data-stage="3"><span class="num">STAGE 04</span><strong>Physical feedback</strong><small>A wearable cue is a design proposition to evaluate.</small></button>
+            <button class="cycle-step" data-stage="4"><span class="num">STAGE 05</span><strong>Deflation / reset</strong><small>Conceptual return to ready state; mechanism not validated.</small></button>
+          </div>
+          <div class="cycle-readout"><p id="cycle-description" aria-live="polite">Illustrative state 1 of 5 — sensing. No sensor is connected to this page.</p><div class="cycle-actions"><button class="btn ghost" id="cycle-play" type="button">Play sequence</button><button class="btn ghost" id="cycle-reset" type="button">Reset</button></div></div>
+          <p class="cycle-foot">The existing source describes a bench sEMG prototype and bench-integrated air-cell array. Real-time Arduino-to-website integration is not implemented or validated.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="demos">
+      <div class="container">
+        <p class="eyebrow">04 · Explore the existing project</p>
+        <h2 class="section-title">Continue into the original experiences.</h2>
+        <p class="lead">These links open existing KneeUp pages. This case study does not modify their files or functionality.</p>
+        <div class="link-grid"><a class="project-link" href="./3d.html"><span>3D exploration laboratory</span><span aria-hidden="true">↗</span></a><a class="project-link" href="./demo.html#demo"><span>Interactive movement demo</span><span aria-hidden="true">↗</span></a><a class="project-link" href="./apps.html"><span>App ecosystem</span><span aria-hidden="true">↗</span></a></div>
+        <figure class="asset-figure" style="margin-top:20px"><img src="./assets/hw/pneumatic_system_assembly.jpg" alt="Pneumatic air-cell and tubing assembly" loading="lazy"><figcaption>Pneumatic system assembly · Existing project photograph</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="limits" class="alt">
+      <div class="container">
+        <p class="eyebrow">05 · Limitations &amp; future research</p>
+        <h2 class="section-title">What is built—and what remains open.</h2>
+        <div class="limit-grid">
+          <div class="limit-list" aria-label="Current limitations">
+            <div class="limit-row"><span class="num">01</span><p><strong>No validated live connection</strong>The web sensor demonstration uses simulated data; Arduino-to-website integration is not implemented or validated.</p></div>
+            <div class="limit-row"><span class="num">02</span><p><strong>Bench evidence has a boundary</strong>Bench demonstrations do not establish end-to-end wearable performance.</p></div>
+            <div class="limit-row"><span class="num">03</span><p><strong>No participant findings presented</strong>The materials inspected here do not document a user study or validated comfort, usability or efficacy measures.</p></div>
+            <div class="limit-row"><span class="num">04</span><p><strong>Prototype, not a medical device</strong>No diagnosis, treatment, rehabilitation or prevention claims are made.</p></div>
+          </div>
           <div>
-            <p class="kicker" id="tour-kicker">00:00 — The question</p><h3 class="tour-current" id="tour-title">A wearable feedback question</h3><p class="tour-script" id="tour-script" aria-live="polite">KneeUp is an independent collaborative design and engineering project exploring a pneumatic knee wearable. The starting question is how sensing and physical feedback might meet in a form people can understand. We treat that as a design question to investigate, not as a user need already proven by research.</p>
-            <div class="tour-progress" role="progressbar" aria-label="Two-minute tour progress" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0"><span id="tour-progress-fill"></span></div><div class="tour-status"><span id="tour-clock">00:00 / 02:00</span><span id="tour-status">Ready</span></div>
-            <div class="tour-chapters" id="tour-chapters" aria-label="Tour chapters"><button class="is-active" data-chapter="0">00:00 · Question</button><button data-chapter="1">00:24 · System</button><button data-chapter="2">00:48 · Prototype</button><button data-chapter="3">01:12 · Interaction</button><button data-chapter="4">01:36 · Next</button></div>
+            <p class="eyebrow">Research opportunities</p>
+            <div class="limit-list">
+              <div class="limit-row"><span class="num">→</span><p><strong>Evaluate interaction clarity</strong>Test whether intended users understand when, why and how the wearable responds.</p></div>
+              <div class="limit-row"><span class="num">→</span><p><strong>Characterize physical response</strong>Measure repeatability and comfort under controlled bench conditions before drawing conclusions.</p></div>
+              <div class="limit-row"><span class="num">→</span><p><strong>Evaluate the whole loop</strong>After safe integration, assess sensing-to-feedback reliability and user interpretation.</p></div>
+            </div>
+            <p class="credits"><strong>Attribution from the existing source:</strong> Boyang Wan — Industrial Design; the project is credited to Team Free Will. The source does not itemize every collaborator's personal contribution, so no undocumented roles are assigned here.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour">
+      <div class="container">
+        <p class="eyebrow">06 · Academic interview · 02:00</p>
+        <h2 class="section-title">A two-minute guided project tour.</h2>
+        <div class="card tour-box">
+          <div class="tour-top"><span class="ku-chip">FIVE CHAPTERS · 120 SECONDS</span><div class="cycle-actions"><button class="btn" id="tour-start" type="button">Start tour</button><button class="btn ghost" id="tour-pause" type="button">Pause</button><button class="btn ghost" id="tour-reset" type="button">Restart</button></div></div>
+          <p class="eyebrow" id="tour-kicker" style="margin-top:18px">00:00 · The question</p><h3 class="tour-title" id="tour-title">A wearable feedback question</h3>
+          <p class="tour-script" id="tour-script" aria-live="polite">KneeUp is an independent collaborative design and engineering project exploring a pneumatic knee wearable. The starting question is how sensing and physical feedback might meet in a form people can understand. We treat that as a design question to investigate, not as a user need already proven by research.</p>
+          <div class="tour-progress" role="progressbar" aria-label="Two-minute tour progress" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0"><span id="tour-progress-fill"></span></div><div class="tour-status"><span id="tour-clock">00:00 / 02:00</span><span id="tour-status-text">Ready</span></div>
+          <div class="tour-chapters" id="tour-chapters" aria-label="Tour chapters"><button class="is-active" data-chapter="0">00:00 · Question</button><button data-chapter="1">00:24 · System</button><button data-chapter="2">00:48 · Prototype</button><button data-chapter="3">01:12 · Interaction</button><button data-chapter="4">01:36 · Next</button></div>
         </div>
       </div>
     </section>
   </main>
-  <footer class="wrap">
-    <div class="footer-top"><p>KneeUp is presented as a research-oriented design and engineering prototype. The browser interaction on this page is illustrative; it is not a real-time hardware interface.</p><a href="https://github.com/Bruce666-ppp/KneeUp" target="_blank" rel="noopener">Project repository ↗</a></div>
-    <div class="footer-bottom"><span>Project attribution retained · Team Free Will</span><span>KneeUp / Case Study</span><a href="#top">Back to top ↑</a></div>
+  <footer id="footer">
+    <div class="container">
+      <p class="footer-tagline">Support you feel. Feedback you can act on.</p>
+      <div class="disclaimer"><p><strong>KneeUp is a design and engineering prototype. The interaction on this page is illustrative, not a live hardware interface. The browser sensor demonstration uses simulated data. No medical or efficacy claims are made.</strong></p><p>Original project attribution retained · Team Free Will · KneeUp</p></div>
+      <div class="footer-meta"><span>Case study · Interactive portfolio</span><span><a href="https://github.com/Bruce666-ppp/KneeUp">Source repository ↗</a></span><a href="#top">Back to top ↑</a></div>
+    </div>
   </footer>
   <script>
     (()=>{
-      const stages=["sensing","interpretation","inflation","physical feedback","deflation / reset"];
-      const cycleButtons=[...document.querySelectorAll('.cycle-step')];
-      const cycleDesc=document.getElementById('cycle-description');
-      const track=document.getElementById('cycle-track');
-      const playButton=document.getElementById('cycle-play');
-      let stage=0,cycleTimer=null;
-      function setStage(next){stage=(next+stages.length)%stages.length;cycleButtons.forEach((button,index)=>{button.classList.toggle('is-active',index===stage);button.classList.toggle('is-done',index<stage)});track.style.setProperty('--progress',(stage/(stages.length-1))*100+'%');cycleDesc.textContent='Illustrative state '+(stage+1)+' of 5 — '+stages[stage]+'. No sensor is connected to this page.';}
-      cycleButtons.forEach(button=>button.addEventListener('click',()=>{stopCycle();setStage(Number(button.dataset.stage));playButton.textContent='Play sequence';}));
+      const stages=['sensing','interpretation','inflation','physical feedback','deflation / reset'];
+      const cycleButtons=[...document.querySelectorAll('.cycle-step')],cycleDesc=document.getElementById('cycle-description'),playButton=document.getElementById('cycle-play');let stage=0,cycleTimer=null;
+      function setStage(next){stage=(next+stages.length)%stages.length;cycleButtons.forEach((button,index)=>{button.classList.toggle('is-active',index===stage);button.setAttribute('aria-pressed',String(index===stage));});cycleDesc.textContent='Illustrative state '+(stage+1)+' of 5 — '+stages[stage]+'. No sensor is connected to this page.';}
       function stopCycle(){if(cycleTimer){clearInterval(cycleTimer);cycleTimer=null;}}
+      cycleButtons.forEach(button=>button.addEventListener('click',()=>{stopCycle();playButton.textContent='Play sequence';setStage(Number(button.dataset.stage));}));
       playButton.addEventListener('click',()=>{if(cycleTimer){stopCycle();playButton.textContent='Play sequence';return;}playButton.textContent='Pause sequence';cycleTimer=setInterval(()=>{if(stage===stages.length-1){stopCycle();playButton.textContent='Play sequence';return;}setStage(stage+1);},1500);});
-      document.getElementById('cycle-reset').addEventListener('click',()=>{stopCycle();playButton.textContent='Play sequence';cycleButtons.forEach(button=>button.classList.remove('is-done'));setStage(0);});
-
+      document.getElementById('cycle-reset').addEventListener('click',()=>{stopCycle();playButton.textContent='Play sequence';setStage(0);});
       const chapters=[
-        {time:'00:00',title:'A wearable feedback question',text:'KneeUp is an independent collaborative design and engineering project exploring a pneumatic knee wearable. The starting question is how sensing and physical feedback might meet in a form people can understand. We treat that as a design question to investigate, not as a user need already proven by research.'},
-        {time:'00:24',title:'A system with distinct layers',text:'The concept brings together muscle sensing, movement interpretation, air cells and a browser-based demonstration. Each layer has a different evidence status. The source describes bench demonstrations for sensing and air-cell integration, while the web sensor experience uses simulated data.'},
-        {time:'00:48',title:'A prototype, not a finished product',text:'The project includes CAD exploration, physical assembly and a wearable form. The existing 3D laboratory lets people inspect the brace, and the original demo explores movement feedback. These are useful design artifacts; they do not by themselves establish performance or real-time hardware integration.'},
-        {time:'01:12',title:'Make the feedback loop legible',text:'This page makes the proposed sequence interactive: sense, interpret, inflate, feel a response and reset. The animation is intentionally labeled illustrative. It does not read live sensors, control the brace or report measured pressure. That distinction is part of the design.'},
-        {time:'01:36',title:'The research that comes next',text:'The next work is to document participant research, evaluate whether the feedback is understandable and comfortable, and test the full sensing-to-actuation loop under controlled conditions. KneeUp is a prototype and makes no medical or efficacy claim. The opportunity is to turn a clear design question into evidence.'}
+        {time:'00:00',label:'The question',title:'A wearable feedback question',text:'KneeUp is an independent collaborative design and engineering project exploring a pneumatic knee wearable. The starting question is how sensing and physical feedback might meet in a form people can understand. We treat that as a design question to investigate, not as a user need already proven by research.'},
+        {time:'00:24',label:'The system',title:'A system with distinct layers',text:'The concept brings together muscle sensing, movement interpretation, air cells and a browser-based demonstration. Each layer has a different evidence status. The source describes bench demonstrations for sensing and air-cell integration, while the web sensor experience uses simulated data.'},
+        {time:'00:48',label:'The prototype',title:'A prototype, not a finished product',text:'The project includes CAD exploration, physical assembly and a wearable form. The existing 3D laboratory lets people inspect the brace, and the original demo explores movement feedback. These are useful design artifacts; they do not by themselves establish performance or real-time hardware integration.'},
+        {time:'01:12',label:'The interaction',title:'Make the feedback loop legible',text:'This page makes the proposed sequence interactive: sense, interpret, inflate, feel a response and reset. The animation is intentionally labeled illustrative. It does not read live sensors, control the brace or report measured pressure. That distinction is part of the design.'},
+        {time:'01:36',label:'What comes next',title:'The research that comes next',text:'The next work is to document participant research, evaluate whether the feedback is understandable and comfortable, and test the full sensing-to-actuation loop under controlled conditions. KneeUp is a prototype and makes no medical or efficacy claim. The opportunity is to turn a clear design question into evidence.'}
       ];
-      const tourChapterButtons=[...document.querySelectorAll('#tour-chapters button')];
-      const tourTitle=document.getElementById('tour-title'),tourScript=document.getElementById('tour-script'),tourKicker=document.getElementById('tour-kicker'),tourClock=document.getElementById('tour-clock'),tourStatus=document.getElementById('tour-status'),tourFill=document.getElementById('tour-progress-fill'),tourBar=document.querySelector('[role="progressbar"]');
-      const total=120000,chapterLength=24000;let elapsed=0,tourTimer=null,lastStamp=null;
-      function showChapter(index){tourChapterButtons.forEach((button,i)=>button.classList.toggle('is-active',i===index));tourKicker.textContent=chapters[index].time+' — '+['The question','The system','The prototype','The interaction','What comes next'][index];tourTitle.textContent=chapters[index].title;tourScript.textContent=chapters[index].text;}
-      function renderTour(){const seconds=Math.min(120,Math.floor(elapsed/1000));const mins=String(Math.floor(seconds/60)).padStart(2,'0'),secs=String(seconds%60).padStart(2,'0');tourClock.textContent=mins+':'+secs+' / 02:00';tourFill.style.width=(elapsed/total*100)+'%';tourBar.setAttribute('aria-valuenow',String(seconds));const index=Math.min(4,Math.floor(elapsed/chapterLength));if(!tourChapterButtons[index].classList.contains('is-active'))showChapter(index);}
-      function stopTour(status){if(tourTimer){cancelAnimationFrame(tourTimer);tourTimer=null;}lastStamp=null;if(status)tourStatus.textContent=status;}
-      function tick(timestamp){if(!lastStamp)lastStamp=timestamp;elapsed+=timestamp-lastStamp;lastStamp=timestamp;if(elapsed>=total){elapsed=total;renderTour();stopTour('Complete');return;}renderTour();tourTimer=requestAnimationFrame(tick);}
-      document.getElementById('tour-start').addEventListener('click',()=>{if(tourTimer)return;if(elapsed>=total){elapsed=0;showChapter(0);}tourStatus.textContent='Playing';tourTimer=requestAnimationFrame(tick);});
+      const chapterButtons=[...document.querySelectorAll('#tour-chapters button')],title=document.getElementById('tour-title'),script=document.getElementById('tour-script'),kicker=document.getElementById('tour-kicker'),clock=document.getElementById('tour-clock'),status=document.getElementById('tour-status-text'),fill=document.getElementById('tour-progress-fill'),progress=document.querySelector('[role="progressbar"]');let elapsed=0,frame=null,lastStamp=null;const total=120000,chapterLength=24000;
+      function showChapter(i){chapterButtons.forEach((button,index)=>button.classList.toggle('is-active',index===i));kicker.textContent=chapters[i].time+' · '+chapters[i].label;title.textContent=chapters[i].title;script.textContent=chapters[i].text;}
+      function render(){const sec=Math.min(120,Math.floor(elapsed/1000)),mm=String(Math.floor(sec/60)).padStart(2,'0'),ss=String(sec%60).padStart(2,'0');clock.textContent=mm+':'+ss+' / 02:00';fill.style.width=(elapsed/total*100)+'%';progress.setAttribute('aria-valuenow',String(sec));const idx=Math.min(4,Math.floor(elapsed/chapterLength));if(!chapterButtons[idx].classList.contains('is-active'))showChapter(idx);}
+      function stopTour(label){if(frame){cancelAnimationFrame(frame);frame=null;}lastStamp=null;if(label)status.textContent=label;}
+      function tick(now){if(lastStamp===null)lastStamp=now;elapsed+=now-lastStamp;lastStamp=now;if(elapsed>=total){elapsed=total;render();stopTour('Complete');return;}render();frame=requestAnimationFrame(tick);}
+      document.getElementById('tour-start').addEventListener('click',()=>{if(frame)return;if(elapsed>=total){elapsed=0;showChapter(0);}status.textContent='Playing';frame=requestAnimationFrame(tick);});
       document.getElementById('tour-pause').addEventListener('click',()=>stopTour('Paused'));
-      document.getElementById('tour-reset').addEventListener('click',()=>{stopTour('Ready');elapsed=0;showChapter(0);renderTour();});
-      tourChapterButtons.forEach((button,index)=>button.addEventListener('click',()=>{stopTour('Chapter selected');elapsed=index*chapterLength;showChapter(index);renderTour();}));
-
-      const menu=document.getElementById('menu-toggle'),nav=document.getElementById('site-nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'MENU −':'MENU +';});nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';}));
-      if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08});document.querySelectorAll('section').forEach(section=>section.classList.add('reveal'));document.querySelectorAll('.reveal').forEach(node=>observer.observe(node));}
+      document.getElementById('tour-reset').addEventListener('click',()=>{stopTour('Ready');elapsed=0;showChapter(0);render();});
+      chapterButtons.forEach((button,i)=>button.addEventListener('click',()=>{stopTour('Chapter selected');elapsed=i*chapterLength;showChapter(i);render();}));
     })();
   </script>
 </body>
