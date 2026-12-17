@@ -2,9 +2,9 @@
 ## [**🚀 Launch KneeUp Interactive Website**](https://bruce666-ppp.github.io/KneeUp/)
 <!-- site-address:launch:end -->
 
-# KneeUp — English Showcase
+# KneeUp — Pneumatic Wearable & Interactive Showcase
 
-English localisation of the KneeUp project for HKU IDAT7212 Mechatronics System Engineering, Group 12, prepared for presentation and exhibition use.
+KneeUp is a pneumatic knee wearable prototype that explores physical feedback for prolonged sitting and interactive movement training. It brings together muscle sensing, pneumatic actuation, wearable interaction design and a browser-based interactive showcase. The website includes 3D product exploration, simulated sensor feedback and training demonstrations.
 
 This is a static HTML/CSS/ES-module website. No installation, build step, backend or API key is required for deployment. Three.js, Draco, Chart.js, MediaPipe runtime/model files and the original CAD GLB are included.
 
@@ -50,6 +50,6 @@ Original internal test labels/comments are retained. See `docs/ENGLISH-LOCALISAT
 
 ## Attribution
 
-Complete current-site source: [KINGKAZMAX/kneeup-web](https://github.com/KINGKAZMAX/kneeup-web), commit `f505cf1378a072ddf6635b1be62a7798506d83e2`. The separately supplied [reference repository](https://github.com/KINGKAZMAX/kneeup-aix-origin-2026-vital) contains historical submission material; its application differs from the current static showcase.
+Complete current-site source: [KINGKAZMAX/kneeup-web](https://github.com/KINGKAZMAX/kneeup-web), commit `f505cf1378a072ddf6635b1be62a7798506d83e2`. The separately supplied [reference repository](https://github.com/KINGKAZMAX/kneeup-aix-origin-2026-vital) contains earlier project materials; its application differs from the current static showcase.
 
 The project owner states that the author authorised copying and modification. Original project, design and third-party credits are retained; no new licence is asserted for upstream assets. No changes were submitted to either KINGKAZMAX repository.
