@@ -1,0 +1,59 @@
+name: Publish KneeUp and Research Lab
+on:
+  push:
+    branches: [research-v2]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kneeup-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          path: original
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: research
+          persist-credentials: false
+      - name: Assemble and check both static sites
+        run: |
+          set -euo pipefail
+          mkdir site
+          git -C original archive HEAD | tar -x -C site
+          mkdir site/research-v2
+          git -C research archive HEAD -- . ':!.github' | tar -x -C site/research-v2
+          cmp original/index.html site/index.html
+          for root in site site/research-v2; do
+            for file in index.html apps.html 3d.html css/tokens.css assets/models/leg_web.glb vendor/mp/pose_landmarker_lite.task; do
+              test -s "$root/$file"
+            done
+          done
+          grep -q 'href="lab/"' site/research-v2/index.html
+          test -s site/research-v2/lab/index.html
+          test -s site/research-v2/lab/ui.js
+          node --test research/lab/test.mjs
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish both versions together
+        id: deployment
+        uses: actions/deploy-pages@v4
