@@ -1,0 +1,24 @@
+*{box-sizing:border-box}body{margin:0;background:var(--carbon-950);color:var(--gray-200);font:14px/1.55 system-ui,sans-serif;color-scheme:dark}
+header,main,.top,.tiles,.downloads,label,nav{display:flex;align-items:center;gap:14px}
+header,.top,label{justify-content:space-between}
+header{padding:18px 4%;border-bottom:1px solid var(--carbon-700);font-size:20px;color:white}
+a,span,b,summary{color:#a5c1ff}a{font-size:14px;text-decoration:none}
+main{max-width:1450px;margin:auto;padding:24px 4%;align-items:flex-start;gap:24px}
+aside,.panel,article{background:var(--carbon-850);padding:16px;border-radius:14px;border:1px solid var(--carbon-700)}
+aside{width:254px;flex:none}section{flex:1;min-width:0}
+h1,h2,strong{color:white;margin:0}h1{font-size:24px}h2{font-size:15px;margin:18px 0 10px}aside h2:first-child{margin-top:0}
+p{font-size:13px;color:#abb1bf;margin:8px 0 14px}
+button,select,input,.file{border-radius:8px;background:var(--carbon-800);border:1px solid var(--carbon-600);font:inherit;color:white;padding:7px 10px;min-width:0}
+button,select,summary,.file{cursor:pointer}button:hover,.file:hover,.primary{background:var(--cobalt-600)}
+aside button,.file,select{width:100%;margin:3px 0;justify-content:center}
+label{margin:9px 0}label input{width:90px}input[type=checkbox]{width:20px;height:20px;accent-color:#4376eb}
+.file input{position:absolute;width:1px;opacity:0}.file:focus-within{outline:2px solid white}
+.tiles{margin:12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+article{font-size:12px;padding:12px}article strong{display:block;font-size:clamp(14px,1.5vw,22px);overflow-wrap:anywhere}
+#two,#why{color:#99baff}#message{color:#ffc66c}#why,#source{overflow-wrap:anywhere}
+canvas,video{display:block;width:100%}#preview{position:relative}#bones{position:absolute;inset:0}
+#plots canvas{height:94px;margin:5px 0}#seek{flex:1;accent-color:#4376eb}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:5px;border-bottom:1px solid #34373f}td:first-child,th:first-child{text-align:left}
+.scroll,pre{overflow:auto}pre{max-height:200px}.downloads{margin:14px 0;flex-wrap:wrap}
+@media(max-width:980px){.tiles{grid-template-columns:1fr 1fr}main{gap:12px;padding:14px}aside{width:225px}}
+@media(max-width:740px){main{flex-direction:column}section,aside{width:100%}section{order:-1}header,.top{flex-wrap:wrap}header{font-size:16px}.panel{padding:10px}nav{gap:8px}}

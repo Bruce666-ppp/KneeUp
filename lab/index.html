@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KneeUp Research Lab</title><link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="lab.css">
+<header><strong>KneeUp <span>Research Lab</span></strong><nav><a href="../apps.html#/patient">Patient</a><a href="../apps.html#/coach">Coach</a><a href="../3d.html">3D</a></nav></header>
+<main>
+<aside>
+<h2>01　试验输入</h2>
+<button id="demo">生成深蹲样例</button><button id="camera">启用摄像头</button>
+<button id="stop">停止采集 / 回放</button>
+<label class="file">导入JSON / CSV / BLE .jsonl<input type="file" id="file" accept=".csv,.json,.jsonl"></label>
+<div id="preview" hidden><video muted playsinline></video><canvas id="bones"></canvas></div>
+<form id="options">
+<label>随机种子<input name="seed" type="number" min="0" value="7" required></label>
+<label>虚拟压力<input type="checkbox" name="virtual" checked></label>
+<label>响应延迟 ms<input name="delay" type="number" min="0" value="180" required></label>
+<label>泄漏 / 秒<input name="leak" type="number" min="0" step="any" value="0" required></label>
+<h2>02　注入故障</h2>
+<select name="fault" aria-label="故障类型"></select>
+<label>起点 ms<input name="start" type="number" min="0" value="4000" required></label>
+<label>终点 ms<input name="end" type="number" min="0" value="6000" required></label>
+<label>全程角噪声 ±°<input name="angleNoise" type="number" min="0" step="any" value="0" required></label>
+<label>压力噪声 ±<input name="noise" type="number" min="0" step="any" value="0.008" required></label>
+<button class="primary">按当前设置重算</button>
+</form>
+<p>设置在重算或新采集时生效。虚拟压力覆盖分析通道，原输入仍保存在记录中。导入来源由文件声明。</p>
+</aside>
+<section>
+<div class="top"><h1>辅助决策对照</h1><b id="source"></b></div>
+<p>仅供离线开发验证 · 等级为软件数值，压力为归一化信号。无气泵控制或临床用途。</p>
+<div id="message" role="status"></div>
+<div class="tiles"><article>运动阶段<strong id="phase"></strong></article><article>V1 原始<strong id="one"></strong></article><article>V2 候选<strong id="two"></strong></article><article>V2 状态<strong id="status"></strong></article></div>
+<div class="panel">
+<div id="why"></div>
+<div id="plots"></div>
+<div class="top"><button id="play">从头回放</button><input aria-label="逐帧查看" id="seek" type="range" min="0" value="0"><output id="time"></output></div>
+</div>
+<h2>全程统计　<span id="count"></span></h2>
+<div class="panel"><div class="scroll"><table><thead><tr><th>算法</th><th>变化 / 分</th><th>状态切换</th><th>保持</th><th>拒绝</th><th>停止</th><th>响应 ms</th><th>违规</th></tr></thead><tbody></tbody></table></div>
+<p>变化按相邻有效帧计，包含限速斜坡。响应为故障窗内首次由 ACCEPT 转为其他状态的时间差。— 表示无可计事件。</p>
+<details><summary>异常与决策记录（最近 150 条）</summary><pre id="events"></pre></details></div>
+<div class="downloads"><button id="json">下载 JSON</button><button id="csv">下载 CSV</button><button id="config">下载配置</button></div>
+</section></main><script type="module" src="ui.js"></script></html>
