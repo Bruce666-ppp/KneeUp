@@ -12,7 +12,7 @@ export function experiment(options,extra={}){
     start??=input.timestamp
     const t=input.timestamp,elapsed=t-start
     const f=elapsed>=c.start&&elapsed<c.end?c.fault:'none'
-    if(!c.virtual&&c.fault==='leak') throw Error('泄漏模型仅适用于虚拟压力')
+    if(!c.virtual&&c.fault==='leak') throw Error('Enable virtual pressure before injecting a leak.')
     const ref=Math.floor(elapsed/3000)%2?0.56:0.36
     const sim=c.virtual?plant(t,ref,f):{reference:null,delayed_reference:null}
     const clean={session_id:input.session_id,trial_id:input.trial_id,source_id:input.source_id,

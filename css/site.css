@@ -1,0 +1,44 @@
+/* Shared KneeUp shell. Space Grotesk Latin from @fontsource-variable/space-grotesk 6.0.1. */
+@font-face{font-family:"Space Grotesk";src:url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:300 700;font-display:swap}
+h1,h2,h3,h4,.nav,.btn{font-family:var(--font-display)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;
+  background:rgba(11,12,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--carbon-700)}
+.nav-inner{width:min(1240px,94%);margin:0 auto;display:flex;align-items:center;gap:18px}
+.nav-logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18px;letter-spacing:.02em}
+.nav-logo img{height:30px;width:auto;border-radius:4px}
+.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav-links a{color:var(--gray-200);font-size:14.5px;padding:8px 12px;border-radius:8px;transition:.18s}
+.nav-links a:hover{color:#fff;background:var(--carbon-800)}
+.nav-cta{background:var(--cobalt-600);color:#fff !important;padding:9px 18px;border-radius:10px;font-weight:700}
+.nav-cta:hover{background:var(--cobalt-500) !important}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:14px 26px;font-weight:700;font-size:16.5px;cursor:pointer;transition:.18s;border:1px solid transparent}
+.btn-primary{background:var(--cobalt-600);color:#fff}
+.btn-primary:hover{background:var(--cobalt-500)}
+.btn-ghost{border-color:var(--carbon-600);color:var(--gray-200)}
+.btn-ghost:hover{border-color:var(--cobalt-300);color:#fff}
+.btn-light{background:#fff;color:var(--cobalt-700)}
+.btn-light:hover{background:var(--cobalt-150)}
+
+.nav-menu{display:flex;align-items:center;gap:4px}
+.nav-links{flex-wrap:nowrap;white-space:nowrap}
+.nav-links a{padding-inline:9px}
+.nav-links .research-link,.nav-links .nav-compact{color:var(--cobalt-150);font-weight:700}
+.nav-links [aria-current]{background:var(--accent-veil)}
+.nav-toggle,.nav-compact{display:none}
+.nav-logo{flex:none}
+.nav-links a:focus-visible,.btn:focus-visible,.nav-toggle:focus-visible{outline:2px solid var(--cobalt-150);outline-offset:2px}
+@media(max-width:1250px){
+ .nav-links .nav-compact,.nav-toggle{display:inline-flex;align-items:center;min-height:44px}
+ .nav-toggle{order:2;border:1px solid var(--carbon-600);border-radius:9px;background:transparent;color:white;cursor:pointer;padding:0 13px;font:600 14px var(--font-display)}
+ .nav-menu{display:none;position:absolute;top:64px;right:3%;width:min(320px,94%);max-height:calc(100dvh - 80px);overflow:auto;background:var(--carbon-900);border:1px solid var(--carbon-700);border-radius:12px;padding:10px;box-shadow:0 16px 32px #0005}
+ .nav-toggle[aria-expanded=true]~.nav-menu{display:grid}
+ .nav-menu a{display:block;padding:12px}
+ .nav-menu .research-link{display:none}
+ .nav-inner{gap:6px}
+}
+@media(max-width:520px){
+ .nav-logo img{height:25px}
+ .nav-links a{font-size:14px;padding-inline:8px}
+ .nav-toggle{padding-inline:10px}
+}

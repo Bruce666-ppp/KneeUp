@@ -5,11 +5,18 @@ import {loadPoseLandmarker} from '../js/ai/mp-loader.js'
 import {LOWER_LIMB_EDGES} from '../js/ai/pose-engine.js'
 
 const $=id=>document.getElementById(id),form=$('options'),video=document.querySelector('video')
-const labels=['正常','角度越界','压力越界 · 停止','单膝缺失','多通道缺失','压力冲突','角度突变','反馈延迟至窗口结束','反馈过期','额外泄漏','反馈冻结','双压缺失','肌电噪声（有数据时）']
+const labels=['No fault','Angle out of range','Pressure out of range (stop)','One knee missing','Multiple inputs missing','Conflicting pressures','Sudden angle change','Delay until window ends','Stale feedback','Pressure leak','Frozen feedback','Both pressures missing','EMG noise (if available)']
+const origins={synthetic:'Synthetic motion',camera_real:'Camera pose estimates',hardware_real:'Hardware recording',public_real:'Public dataset',simulation:'Simulated motion',original_project:'Original project'}
+const algorithms={v1:'V1 Original',v1_common:'V1 Common',v2:'V2 Candidate'}
+let imported=false
 faults.forEach((key,i)=>form.elements.fault.add(new Option(labels[i],key)))
 let rows=[],config=settings(),generation=0,stream,model,timer
 function options(){
-  if(!form.reportValidity())throw Error('检查设置')
+  const invalid=[...form.elements].find(el=>!el.validity.valid)
+  if(invalid){
+    invalid.focus()
+    throw Error('Check the value for '+invalid.closest('label').textContent.trim()+'.')
+  }
   const c={...config}
   for(const el of form.elements)if(el.name)c[el.name]=el.type==='checkbox'?el.checked:el.type==='number'?el.valueAsNumber:el.value
   return settings(c)
@@ -22,35 +29,66 @@ function stop(){
   stream=null;video.srcObject=null
   model?.close();model=null
   $('preview').hidden=true
+  $('message').dataset.error='false'
   $('message').textContent=''
 }
-function error(e){stop();$('message').textContent='已停止 · '+(e?.message??String(e))}
+function error(e){
+  stop()
+  const message=$('message')
+  const errors={NotAllowedError:'Camera access was denied. Allow camera access or use a sample.',
+    NotFoundError:'No camera was found.',NotReadableError:'The camera is unavailable. Close other camera applications.',
+    SyntaxError:'Invalid JSON. Check the file format and try again.',TypeError:'Could not load the input. Check the file structure or browser support.'}
+  message.dataset.error='true'
+  message.textContent=errors[e?.name]??(e?.message&&!/[^\x00-\x7F]/.test(e.message)?e.message:'The operation could not be completed. Check the input and try again.')
+  message.scrollIntoView({block:'center'})
+}
 const fmt=v=>v==null?'—':v.toFixed(1)
 const plots=[
-  ['膝角 °',0,180,'left_knee_angle','right_knee_angle'],
-  ['角速度 °/s',-350,350,'left_angular_velocity','right_angular_velocity'],
-  ['压力 0–1',0,1,'pressure_left','pressure_right','reference'],
-  ['软件等级',0,50,'assist_level_v1','assist_level_v2','assist_level_common']
-].map((spec,i)=>{
-  const canvas=document.createElement('canvas')
-  $('plots').append(canvas)
-  const [name,lo,hi,...keys]=spec
+  ['Knee angle (°)',0,180,'left_knee_angle','right_knee_angle'],
+  ['Angular velocity (°/s)',-350,350,'left_angular_velocity','right_angular_velocity'],
+  ['Pressure (0–1)',0,1,'pressure_left','pressure_right','reference'],
+  ['Assistance level',0,50,'assist_level_v1','assist_level_v2','assist_level_common']
+].map(([name,lo,hi,...keys],i)=>{
+  const box=document.createElement('div'),legend=document.createElement('div'),canvas=document.createElement('canvas')
+  box.className='chart'
+  legend.className='legend'
+  const title=document.createElement('b')
+  title.textContent=name
+  legend.append(title)
+  const names=i===3?['V1','V2','Common']:['Left','Right','Reference']
+  const colors=['#729bff','#bdd2ff','#b5b9c2']
+  const entries=keys.map((key,j)=>{
+    const span=document.createElement('span')
+    span.style.color=colors[j]
+    legend.append(span)
+    return span
+  })
+  canvas.setAttribute('role','img')
+  canvas.setAttribute('aria-label',name+' over time in seconds')
+  box.append(legend,canvas)
+  $(i===3?'levels':'plots').append(box)
   return index=>{
-    const w=canvas.clientWidth,h=94
+    const w=canvas.clientWidth,h=124
     canvas.width=w*2;canvas.height=h*2
     const g=canvas.getContext('2d')
     g.scale(2,2);g.font='12px system-ui'
     const first=Math.max(0,index-599),end=rows[index].timestamp,begin=rows[first].timestamp
     const X=r=>40+(w-47)*(r.timestamp-begin)/(end-begin||1)
-    const Y=v=>87-(v-lo)*61/(hi-lo)
-    g.fillStyle='#d6deef';g.fillText(name,0,14)
+    const Y=v=>97-(v-lo)*86/(hi-lo)
+    g.fillStyle='#adb2bc'
+    for(const part of [0,0.5,1]){
+      g.textAlign=part===0?'left':part===1?'right':'center'
+      const elapsed=begin-rows[0].timestamp+(end-begin)*part
+      g.fillText((elapsed/1000).toFixed(2)+' s',40+part*(w-47),118)
+    }
+    g.textAlign='left'
     for(const tick of [lo,(hi+lo)/2,hi]){
-      g.fillStyle='#9ba6bc';g.fillText(tick,0,Y(tick)+4)
+      g.fillStyle='#adb2bc';g.fillText(tick,0,Y(tick)+4)
       g.fillStyle='#343841';g.fillRect(40,Y(tick),w-47,1)
     }
     keys.forEach((key,j)=>{
-      g.fillStyle=g.strokeStyle=['#588aff','#bdd2ff','#a3a6ad'][j]
-      g.fillText((i===3?['V1','V2','公共']:['左','右','参考'])[j]+' '+fmt(rows[index][key]),95+j*(w-92)/keys.length,14)
+      g.strokeStyle=colors[j]
+      entries[j].textContent=names[j]+' '+fmt(rows[index][key])
       g.beginPath();g.lineWidth=1.8
       if(j===2)g.setLineDash([3,4])
       let connected=false
@@ -71,28 +109,42 @@ function show(i){
   if(!r)return
   $('seek').max=rows.length-1;$('seek').value=i
   $('time').textContent=((r.timestamp-rows[0].timestamp)/1000).toFixed(2)+' s'
-  $('source').textContent=r.data_origin+(r.original_kind?' ('+r.original_kind+')':'')+' · 压力 '+r.pressure_source+' · '+config.fault+(config.angleNoise||config.leak?' · 已扰动':'')
-  $('phase').textContent=r.movement_phase;$('one').textContent=fmt(r.assist_level_v1)
-  $('two').textContent=fmt(r.assist_level_v2);$('status').textContent=r.decision_status
-  $('why').textContent='姿态 '+(r.pose_valid?'✓':'×')+'　压力 '+(r.pressure_valid?'✓':'×')+'　'+r.reason_codes.join(' / ')+
-    '　· V1 基值 '+r.v1.base+' → '+r.v1.target+'　'+r.events.join(' ')
+  const origin=r.source_id==='NUS-file'?'BLE log':origins[r.data_origin]
+  $('source').textContent=(imported?'Imported · ':'')+origin+(r.original_kind?' ('+r.original_kind+')':'')
+  $('pressure').textContent=({simulation:'SIMULATED PRESSURE',synthetic:'SYNTHETIC PRESSURE',none:'NO PRESSURE SOURCE',original_project:'PROJECT PRESSURE · '+(r.original_kind??'unknown').toUpperCase()})[r.pressure_source]??'IMPORTED PRESSURE'
+  $('pressure').classList.toggle('sim',['simulation','synthetic'].includes(r.pressure_source))
+  $('scenario').textContent=labels[faults.indexOf(config.fault)]+(config.angleNoise||config.leak?' · Noise or leak applied':'')
+  $('phase').textContent='Movement Phase · '+r.movement_phase
+  $('one').textContent=fmt(r.assist_level_v1)
+  $('common').textContent=fmt(r.assist_level_common)
+  $('two').textContent=fmt(r.assist_level_v2)
+  $('status').textContent=r.decision_status
+  $('status').dataset.state=r.decision_status
+  const explanation={ACCEPT:'Level accepted',HOLD:'Holding the previous level',ABSTAIN:'Insufficient reliable input',STOP_SIMULATION:'Simulation stopped for this trial'}
+  $('why').textContent=explanation[r.decision_status]+' · Pose '+(r.pose_valid?'valid':'unreliable')+' · Pressure '+(r.pressure_valid?'valid':'unreliable')+
+    ' · V1 base '+r.v1.base+' → target '+r.v1.target+' · '+r.reason_codes.join(' / ')+(r.events.length?' · Injected: '+r.events.join(', '):'')
   plots.forEach(draw=>draw(i))
 }
 function stats(){
   const s=summary(rows)
-  $('count').textContent=rows.length+' 帧 · '+(s.span/1000).toFixed(2)+' s'
+  $('count').textContent=rows.length+' frames · '+(s.span/1000).toFixed(2)+' s'
   const body=document.querySelector('tbody')
   body.replaceChildren()
   for(const [name,v] of Object.entries(s.stats)){
     const tr=body.insertRow()
-    for(const value of [name==='v1_common'?'V1 公共':name.toUpperCase(),fmt(v.perMin),v.transitions,v.statuses.HOLD??0,
-      v.statuses.ABSTAIN??0,v.statuses.STOP_SIMULATION??0,fmt(v.latency),v.failures.length])tr.insertCell().textContent=value
+    for(const value of [algorithms[name],fmt(v.perMin),v.transitions,v.statuses.HOLD??0,
+      v.statuses.ABSTAIN??0,v.statuses.STOP_SIMULATION??0,fmt(v.latency),v.failures.length]){
+      const cell=tr.insertCell()
+      cell.dataset.label=document.querySelector('thead tr').cells[cell.cellIndex].textContent
+      cell.textContent=value
+    }
   }
   $('events').textContent=rows.filter((r,i)=>r.decision_status!=='ACCEPT'||r.events.length||r.decision_status!==rows[i-1]?.decision_status)
-    .slice(-150).map(r=>[r.timestamp,r.events,r.decision_status,r.reason_codes].join('　')).join('\n')
+    .slice(-150).map(r=>[r.timestamp,r.events,r.decision_status,r.reason_codes].join(' · ')).join('\n')||'No events recorded.'
 }
-function load(inputs,c){
+function load(inputs,c,isImport=imported){
   const result=run(inputs,c)
+  imported=isImport
   rows=result;config=rows[0].config
   for(const el of form.elements)if(el.name){
     if(el.type==='checkbox')el.checked=config[el.name];else el.value=config[el.name]
@@ -103,7 +155,7 @@ function action(id,fn){
   $(id).onclick=async()=>{stop();const token=generation
     try{await fn(token)}catch(e){if(token===generation)error(e)}}
 }
-action('demo',()=>load(synthetic(options().seed),options()))
+action('demo',()=>load(synthetic(options().seed),options(),false))
 action('stop',()=>{show(rows.length-1);stats()})
 form.onsubmit=e=>{e.preventDefault();stop();try{load(rows.map(r=>r.input),options())}catch(e){error(e)}}
 $('file').onchange=async e=>{
@@ -116,14 +168,14 @@ $('file').onchange=async e=>{
     if(parsed&&Object.hasOwn(parsed,'virtual')&&!parsed.rows){
       if(token===generation){
         load(rows.map(r=>r.input),settings(parsed))
-        $('message').textContent='已按配置重算 · '+file.name
+        $('message').textContent='Settings applied · '+file.name
       }
       return
     }
     const data=/\.jsonl$/i.test(file.name)?{inputs:packetLog(text,crypto.randomUUID())}:read(parsed??text)
     if(token===generation){
-      load(data.inputs,data.config??{virtual:false})
-      $('message').textContent='已导入 · '+file.name
+      load(data.inputs,data.config??{virtual:false},true)
+      $('message').textContent='Imported · '+file.name
     }
   }catch(err){if(token===generation)error(err)}
 }
@@ -143,7 +195,7 @@ action('play',token=>{
 action('camera',async token=>{
   const trial=experiment(options())
   const meta={session_id:crypto.randomUUID(),source_id:'local-video',trial_id:'capture'}
-  $('message').textContent='正在加载本地姿态模型…'
+  $('message').textContent='Loading the local pose model…'
   const pose=await loadPoseLandmarker()
   if(token!==generation)return pose.close()
   model=pose
@@ -155,8 +207,8 @@ action('camera',async token=>{
   const canvas=$('bones'),g=canvas.getContext('2d')
   canvas.width=video.videoWidth;canvas.height=video.videoHeight
   let start
-  $('message').textContent='采集中 · 仅记录关节数值，下载后再切换输入'
-  stream.getVideoTracks()[0].onended=()=>{if(token===generation)error(Error('相机已断开'))}
+  $('message').textContent='Capturing joint measurements only. Save the trial before changing inputs.'
+  stream.getVideoTracks()[0].onended=()=>{if(token===generation)error(Error('Camera disconnected.'))}
   function frame(now,info){
     if(token!==generation)return
     try{
@@ -169,6 +221,7 @@ action('camera',async token=>{
       }
       start??=now
       trial.step(camera(meta,now-start,info.mediaTime*1000,lm))
+      imported=false
       rows=trial.rows;config=trial.config;show(rows.length-1)
       if(rows.length%10===1)stats()
       video.requestVideoFrameCallback(frame)

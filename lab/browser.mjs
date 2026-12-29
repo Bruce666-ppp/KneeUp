@@ -12,7 +12,70 @@ try{
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico')) console.warn(r.status(),r.url())})
+  page.on('console',m=>{
+    if(m.type()==='error'&&!m.location().url.endsWith('favicon.ico'))errors.push(m.text())
+  })
+  // Serve the same static files at a project prefix without changing document URLs.
+  await page.route(url+'/KneeUp/**',route=>route.continue({
+    url:route.request().url().replace(url+'/KneeUp/',url+'/')
+  }))
+  const home=url+'/KneeUp/'
+  const lab=home+'lab/'
+  const english=async()=>{
+    const content=await page.evaluate(()=>[document.body.innerText,...Array.from(
+      document.querySelectorAll('[aria-label],option'),el=>el.ariaLabel||el.textContent)].join(' '))
+    assert.doesNotMatch(content,/\p{Script=Han}/u)
+  }
+  for(const width of [1440,768,390]){
+    await page.setViewportSize({width,height:width===390?844:1024})
+    await page.goto(home,{waitUntil:'domcontentloaded'})
+    await page.evaluate(()=>document.fonts.ready)
+    const link=page.locator('.nav-links a:visible').filter({hasText:'Research Lab'})
+    assert.equal(await link.count(),1)
+    assert.ok(await page.locator('.nav-inner').evaluate(n=>n.scrollWidth<=n.clientWidth))
+    assert.ok(await page.locator('.hero-actions a[href="lab/"]').isVisible())
+    assert.ok(await page.locator('#research a[href="lab/"]').isVisible())
+    assert.ok(await page.locator('.nav-menu a[href^="#"]').evaluateAll(links=>links.length===9&&links.every(a=>document.querySelector(a.hash))))
+    if(width<1250){
+      await page.click('.nav-toggle')
+      assert.ok(await page.locator('.nav-menu a[href="#lab"]').isVisible())
+      await page.keyboard.press('Escape')
+      assert.equal(await page.locator('.nav-toggle').getAttribute('aria-expanded'),'false')
+    }
+    await link.click()
+    await page.waitForURL(lab)
+    await page.waitForSelector('tbody tr')
+    await english()
+    assert.equal(await page.locator('.chart canvas').count(),4)
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+      [...document.querySelectorAll('.panel, .chart, .nav-inner, button, select')].every(el=>el.scrollWidth<=el.clientWidth+1) &&
+      document.fonts.check('700 32px "Space Grotesk"') &&
+      getComputedStyle(document.querySelector('.workspace')).display==='grid'))
+    await page.click('.nav-logo')
+    await page.waitForURL(home)
+    await page.click('.hero-actions a[href="lab/"]')
+    await page.waitForURL(lab)
+    await page.click('.back')
+    await page.waitForURL(home)
+    await page.locator('#research').evaluate(el=>el.scrollIntoView({behavior:'instant'}))
+    await page.waitForFunction(()=>document.querySelector('#sample-trace').getContext('2d').getImageData(0,0,900,440).data.some(v=>v))
+    await page.click('#research a[href="lab/"]')
+    await page.waitForURL(lab)
+    if(width<1250)await page.click('.nav-toggle')
+    await page.click('.nav-menu a[href="../"]')
+    await page.waitForURL(home)
+    console.log('Home, hero, showcase, Lab and return links OK at',width)
+  }
   await page.goto(url+'/lab/')
+  await page.waitForSelector('tbody tr')
+  await page.fill('[name=end]','1')
+  await page.click('.primary')
+  await page.waitForSelector('#message[data-error=true]')
+  await english()
+  await page.fill('[name=end]','6000')
+  await page.setInputFiles('#file',{name:'empty.csv',mimeType:'text/csv',buffer:Buffer.from('timestamp,timestamp\n0,0')})
+  await page.waitForFunction(()=>document.querySelector('#message').textContent.includes('CSV header'))
+  await english()
   await page.waitForSelector('tbody tr')
   assert.match(await page.innerText('#count'),/241/)
   for(const width of [390,1366]){
@@ -48,9 +111,9 @@ try{
   await page.waitForFunction(()=>document.querySelector('#source').textContent.includes('unknown'))
   assert.equal(await page.innerText('#status'),'ABSTAIN')
   await page.click('#camera')
-  await page.waitForFunction(()=>document.querySelector('#source').textContent.includes('camera_real')||document.querySelector('#message').textContent.includes('已停止'),null,{timeout:15000})
+  await page.waitForFunction(()=>document.querySelector('#source').textContent.includes('Camera pose estimates')||document.querySelector('#message').dataset.error==='true',null,{timeout:15000})
   console.log('Mock camera:',await page.innerText('#message'))
-  assert.match(await page.innerText('#source'),/camera_real/)
+  assert.match(await page.innerText('#source'),/Camera pose estimates/)
   await page.click('#stop')
   for(const path of ['index.html','apps.html#/patient','apps.html#/coach','apps.html#/assist','demo.html#demo','3d.html']){
     await page.goto(url+'/'+path)

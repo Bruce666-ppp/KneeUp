@@ -13,10 +13,10 @@ export function settings(options={}){
   const c={...defaults,...options}
   for(const [k,v] of Object.entries(c)){
     if(!Object.hasOwn(defaults,k)||typeof v!==typeof defaults[k]||
-      typeof v==='number'&&(!Number.isFinite(v)||v<0)) throw Error('配置错误 '+k)
+      typeof v==='number'&&(!Number.isFinite(v)||v<0)) throw Error('Invalid setting: '+k)
   }
   if(!faults.includes(c.fault)||c.end<=c.start||c.enter<=c.exit||c.confidence>1||
-    !c.rise||!c.fall||c.stand>180||c.hysteresis>c.stand||!Number.isInteger(c.seed)) throw Error('检查阈值与故障窗口')
+    !c.rise||!c.fall||c.stand>180||c.hysteresis>c.stand||!Number.isInteger(c.seed)) throw Error('Check thresholds, seed and fault times. End time must follow start time.')
   return Object.freeze(c)
 }
 export function motion(c){

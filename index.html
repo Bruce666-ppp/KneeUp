@@ -14,6 +14,8 @@
 <!-- site-address:meta:end -->
 <link rel="icon" href="assets/logo-en.svg">
 <link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/site.js"></script>
 <style>
 /* ============ 整合站样式(conzian 骨架 × 碳黑钴蓝正本 tokens)============ */
 *{margin:0;padding:0;box-sizing:border-box}
@@ -41,19 +43,6 @@ section.tight{padding-top:90px}
 .cobalt-band .description{color:rgba(255,255,255,.94)}
 .cobalt-band a{color:#fff;text-decoration:underline;text-underline-offset:4px}
 
-/* ---------- 导航(固定透明) ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;height:64px;display:flex;align-items:center;
-  background:rgba(11,12,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--carbon-700)}
-.nav-inner{width:min(1240px,94%);margin:0 auto;display:flex;align-items:center;gap:18px}
-.nav-logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18px;letter-spacing:.02em}
-.nav-logo img{height:30px;width:auto;border-radius:4px}
-.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center;flex-wrap:wrap}
-.nav-links a{color:var(--gray-200);font-size:14.5px;padding:8px 12px;border-radius:8px;transition:.18s}
-.nav-links a:hover{color:#fff;background:var(--carbon-800)}
-.nav-cta{background:var(--cobalt-600);color:#fff !important;padding:9px 18px;border-radius:10px;font-weight:700}
-.nav-cta:hover{background:var(--cobalt-500) !important}
-@media(max-width:900px){.nav-links a:not(.nav-cta){display:none}}
 
 /* ---------- Hero ---------- */
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
@@ -63,18 +52,11 @@ section.tight{padding-top:90px}
     linear-gradient(180deg, var(--carbon-950) 0%, #0D1017 58%, var(--carbon-900) 100%)}
 .hero-logo{height:clamp(56px,9vw,96px);width:auto;border-radius:8px;margin-bottom:34px;
   box-shadow:0 0 0 1px var(--carbon-700),0 24px 60px rgba(0,0,0,.5)}
-.hero h1{font-size:clamp(34px,6vw,76px);letter-spacing:.01em}
+.hero h1{text-wrap:balance;font-size:clamp(34px,6vw,76px);letter-spacing:.01em}
 .hero h1 .en{display:block;font-size:clamp(20px,2.6vw,30px);color:var(--cobalt-300);margin-top:14px;font-weight:500;letter-spacing:.12em}
 .hero p.lead{font-size:clamp(17px,2vw,21px);color:var(--gray-200);max-width:760px;margin:26px auto 0}
 .hero-tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:36px}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:14px 26px;font-weight:700;font-size:16.5px;cursor:pointer;transition:.18s;border:1px solid transparent}
-.btn-primary{background:var(--cobalt-600);color:#fff}
-.btn-primary:hover{background:var(--cobalt-500)}
-.btn-ghost{border-color:var(--carbon-600);color:var(--gray-200)}
-.btn-ghost:hover{border-color:var(--cobalt-300);color:#fff}
-.btn-light{background:#fff;color:var(--cobalt-700)}
-.btn-light:hover{background:var(--cobalt-150)}
 .scrolldown{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
   color:var(--gray-400);font-size:12.5px;letter-spacing:.28em;text-transform:uppercase}
 .scrolldown .chev{width:14px;height:14px;border-top:2px solid var(--cobalt-300);border-left:2px solid var(--cobalt-300);
@@ -220,6 +202,34 @@ footer{background:var(--carbon-900);border-top:1px solid var(--carbon-700);paddi
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.23,1,.32,1),transform .7s cubic-bezier(.23,1,.32,1)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.research-note,.research-preview p{font-size:15px;margin:20px 0;color:var(--gray-200)}
+.research-preview{padding:24px;background:var(--carbon-850);border:1px solid var(--carbon-700);border-radius:var(--radius);min-width:0}
+.research-preview figcaption{display:flex;justify-content:space-between;align-items:center;color:white;font-weight:700}
+.research-preview figcaption span{font:13px var(--font-mono);color:var(--cobalt-150)}
+.research-preview canvas{display:block;width:100%;margin-top:16px}
+.research-preview p{margin:14px 0 0}
+@media(max-width:820px){
+ .hero{padding:100px 5% 108px}
+ .hero-actions{gap:10px}
+ .hero-actions .btn{padding:12px 16px;font-size:15px}
+ .hero .scrolldown{display:none}
+ .hero .hero-logo{margin-bottom:20px}
+ .hero .hero-tags,.hero .hero-actions,.hero p.lead{margin-top:20px}
+ .hero .ku-chip{font-size:12px}
+}
+@media(max-width:520px){
+ .hero{padding:84px 5% 42px}
+ .hero-logo{height:46px}
+ .hero p.lead{font-size:16px;line-height:1.45}
+ .hero .hero-tags .ku-chip{font-size:10.5px;padding:5px 8px}
+ .hero-actions{width:100%}
+ .float-sim{position:static;display:flex;width:fit-content;margin:16px auto}
+ .hero h1{font-size:31px}
+ .hero-actions .btn{width:100%;max-width:310px;justify-content:center}
+ .hero h1 .en{font-size:15px;line-height:1.4}
+ .hero .hero-tags{gap:6px}
+ .research-preview{padding:14px}
+}
 </style>
 <noscript><style>#qr .reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -229,16 +239,21 @@ footer{background:var(--carbon-900);border-top:1px solid var(--carbon-700);paddi
 <header class="nav">
   <div class="nav-inner">
     <a class="nav-logo" href="#top"><img src="assets/logo-en.svg" alt="KneeUp logo"></a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-toggle" aria-controls="site-menu" aria-expanded="false">Menu</button>
+      <a class="nav-compact" href="lab/">Research Lab</a>
+      <div class="nav-menu" id="site-menu">
       <a href="#intro">Product</a>
       <a href="#design">Design Process</a>
       <a href="#renders">Renders</a>
       <a href="#lab">3D Laboratory</a>
+      <a class="research-link" href="lab/">Research Lab</a>
       <a href="#apps">App Ecosystem</a>
       <a href="#live">Live Demo</a>
       <a href="#deck">Deck</a>
       <a href="#video">Videos</a>
       <a class="nav-cta" href="#qr">Scan to Explore</a>
+    </div>
     </nav>
   </div>
 </header>
@@ -247,7 +262,7 @@ footer{background:var(--carbon-900);border-top:1px solid var(--carbon-700);paddi
 <section class="hero" id="top">
   <img class="hero-logo" src="assets/logo-en.svg" alt="KneeUp">
   <h1>Support you feel, feedback you can use<span class="en">SUPPORT YOU FEEL · FEEDBACK YOU CAN ACT ON</span></h1>
-  <p class="lead">KneeUp is a wearable prototype combining sensing with pneumatic support: it senses movement, interprets the user's state, calculates assistance and inflates air cells. Explore the 3D laboratory, apps, live demonstrations, presentation and videos here. Sensor data in the web demonstration is simulated; real-time Arduino integration has not been completed.</p>
+  <p class="lead">KneeUp combines motion sensing with pneumatic knee support. Explore the wearable in 3D or compare assistance rules in the Research Lab. The website simulates brace sensors. Live Arduino integration is still in development.</p>
   <div class="hero-tags">
     <span class="ku-chip sim">SIMULATED DATA</span>
     <span class="ku-chip lab">AIx Origin 2026 · Vital Track</span>
@@ -255,6 +270,7 @@ footer{background:var(--carbon-900);border-top:1px solid var(--carbon-700);paddi
   </div>
   <div class="hero-actions">
     <a class="btn btn-primary" href="#lab">Enter the 3D Laboratory</a>
+    <a class="btn btn-ghost" href="lab/">Explore Research Lab</a>
     <a class="btn btn-ghost" href="#video">Watch the Demo</a>
   </div>
   <div class="scrolldown"><span>Scroll</span><i class="chev"></i></div>
@@ -380,6 +396,23 @@ footer{background:var(--carbon-900);border-top:1px solid var(--carbon-700);paddi
       <iframe class="f-live" src="meniscus/index.html" title="MENISCUS SHIELD live pose demonstration" loading="lazy" allow="camera; fullscreen"></iframe>
     </div>
     <p class="hint reveal">🖱 Select  <b>“▶ Start Live Demo”</b> inside the frame and allow camera access to begin. Without a camera, upload a video instead. For the full training game and BLE demo, <a href="demo.html" target="_blank" rel="noopener">open demo.html ↗</a></p>
+  </div>
+</section>
+
+<section id="research" aria-labelledby="research-title">
+  <div class="container intro-wrap">
+    <div>
+      <p class="eyebrow">Research Lab</p>
+      <h2 class="headline" id="research-title">How does assistance change during a squat?</h2>
+      <p class="description">Replay the same motion through three decision rules. Introduce a sensor fault and see when each rule changes its output or stops making a recommendation.</p>
+      <p class="research-note">Experimental prototype with simulated pressure feedback. Not clinically validated.</p>
+      <a class="btn btn-primary" href="lab/">Launch Research Lab</a>
+    </div>
+    <figure class="research-preview">
+      <figcaption>Synthetic squat <span>12 s sample</span></figcaption>
+      <canvas id="sample-trace" width="900" height="440" role="img" aria-label="Twelve seconds of synthetic left knee angle and simulated left pressure"></canvas>
+      <p>Sample traces only. Pressure is normalized and does not measure joint load.</p>
+    </figure>
   </div>
 </section>
 
