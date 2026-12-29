@@ -34,7 +34,7 @@ h1,h2,h3,h4,.nav,.btn{font-family:var(--font-display)}
  .nav-menu{display:none;position:absolute;top:64px;right:3%;width:min(320px,94%);max-height:calc(100dvh - 80px);overflow:auto;background:var(--carbon-900);border:1px solid var(--carbon-700);border-radius:12px;padding:10px;box-shadow:0 16px 32px #0005}
  .nav-toggle[aria-expanded=true]~.nav-menu{display:grid}
  .nav-menu a{display:block;padding:12px}
- .nav-menu .research-link{display:none}
+ .nav-menu .research-link[aria-current]{display:none}
  .nav-inner{gap:6px}
 }
 @media(max-width:520px){
