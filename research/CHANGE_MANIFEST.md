@@ -11,3 +11,4 @@
 - Added lab/research.html, lab/research.js, lab/research.css.
 - lab/index.html: one link to the new page.
 - lab/serve.mjs: also serves data/benchmark/ and scripts/synthetic_sensor_benchmark.mjs.
+- Updated the Research Lab navigation so the standalone preview links back to its own landing page and routes product links to the official KneeUp site.

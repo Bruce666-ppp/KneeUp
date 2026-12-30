@@ -5,7 +5,7 @@
 | 03A | Data pipeline done. Browser check was last run by the previous agent on Windows, not repeated here. |
 | 03B | 36 trials converted and benchmarked. See phase-03b/06_Benchmark_Results.md. |
 | 03C | S00-S11 benchmarked. See phase-03c/06_Results.md. |
-| Research Lab web | lab/research.html: explorer, replay, fault benchmark, comparison, dashboard. Checked in headless Chromium at desktop and mobile widths. Not deployed. |
+| Research Lab web | lab/research.html: explorer, replay, fault benchmark, comparison, dashboard. Checked in headless Chromium at desktop and mobile widths. Standalone navigation corrected for preview. |
 
 Checkpoint commit: 999aecf. Benchmarks: 131742c.
 
