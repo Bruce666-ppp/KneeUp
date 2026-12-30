@@ -1,0 +1,35 @@
+{
+  "preregistered_utc": "2026-12-30T08:18:12.386724+00:00",
+  "protocols": [
+    {
+      "path": "research/phase-03b/01_Research_Questions.md",
+      "size_bytes": 1647,
+      "sha256": "2ba5f64f789ade580429b8152e463a8288b1ecff38ed9e4ca9d671ed66ef64c1"
+    },
+    {
+      "path": "research/phase-03b/05_EXPERIMENT_PROTOCOL.md",
+      "size_bytes": 4509,
+      "sha256": "cff09f347c857750d8f85a946a71addc0d1eb0f8e623886c0791a14804c4411f"
+    },
+    {
+      "path": "research/phase-03c/01_Synthetic_Benchmark_Design.md",
+      "size_bytes": 3344,
+      "sha256": "93f596eb9e2319ad85539b623bc4f037be859dcf5fc13cef13fb96ade041e0f5"
+    },
+    {
+      "path": "research/phase-03c/02_Simulation_Assumptions.md",
+      "size_bytes": 2289,
+      "sha256": "90af9fd86730dbef10760b82036f26573bb0e306169db157b90dedd6e397096e"
+    },
+    {
+      "path": "research/phase-03c/03_EXPERIMENT_PROTOCOL.md",
+      "size_bytes": 3285,
+      "sha256": "ebc28a547d5b3a89dd225fc08b2ff59f0f0baee5e720d8be647b707ad4832937"
+    },
+    {
+      "path": "research/phase-03c/04_Scenario_Matrix.csv",
+      "size_bytes": 2158,
+      "sha256": "fc9b02ff160a51c598a2eefc0408e5f9762ac831a05ed04bc9472072a3416131"
+    }
+  ]
+}

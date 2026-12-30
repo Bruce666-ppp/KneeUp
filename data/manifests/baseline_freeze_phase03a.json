@@ -1,0 +1,74 @@
+{
+  "freeze_id": "phase-03a-baseline-v1",
+  "frozen_utc": "2026-12-30T08:15:51.056581+00:00",
+  "remote_main_sha_at_start": "f1267601a1b57ff86bfe8b8cff1ba76d0b06cd6d",
+  "remote_research_v2_sha_at_start": "f1267601a1b57ff86bfe8b8cff1ba76d0b06cd6d",
+  "algorithms_frozen": [
+    "V1 Original (AssistEngine)",
+    "V1 Common (shared gate)",
+    "V2 Candidate (02b.1)"
+  ],
+  "thresholds_modified": false,
+  "files": [
+    {
+      "path": "js/ai/assist-engine.js",
+      "size_bytes": 4284,
+      "sha256": "feec0ac315170e23bb248abee8b797022690c26b2ae1b43699cf9e964dab6c08"
+    },
+    {
+      "path": "js/ai/pose-engine.js",
+      "size_bytes": 6804,
+      "sha256": "ff13aa3e93b9275a837e86eabfd2a026102f965f8fb16a3f793826b08274035c"
+    },
+    {
+      "path": "js/ai/sim-source.js",
+      "size_bytes": 2405,
+      "sha256": "12d9a28a5541a42c8fb28547ab457ff6027b83d8f54fa93d17c7a2692ead89af"
+    },
+    {
+      "path": "js/ai/ble-source.js",
+      "size_bytes": 5244,
+      "sha256": "67516ed32700359e2e7f7d115a8cbc01853174e687f19df9115a61931b3430c1"
+    },
+    {
+      "path": "lab/model.js",
+      "size_bytes": 7472,
+      "sha256": "115e2b2b2d3ae0f23ac64eb669e3366d0bb517772298921a2f2b69e2acd76372"
+    },
+    {
+      "path": "lab/data.js",
+      "size_bytes": 7243,
+      "sha256": "8e9e22c3d8111656e473c2192dc8c45391c831759e05d34b2295a09af96fa8c1"
+    },
+    {
+      "path": "lab/run.js",
+      "size_bytes": 4682,
+      "sha256": "faf43282b31b2d56ed13c6c464a4c61f0319bfc57a2dce888ef7fb3af4ca65fd"
+    },
+    {
+      "path": "scripts/convert_public_trial.py",
+      "size_bytes": 22908,
+      "sha256": "ca89639a3f83d0f064b930b9dd9ad421d89018b3396af2167eaa64a197dafa7d"
+    },
+    {
+      "path": "data/raw/scherpereel/AB01/squats_1_0lbs/DOWNLOAD_MANIFEST.json",
+      "size_bytes": 2362,
+      "sha256": "07f3cf011785ed46b44fae5cf4ded1de15c950c4892d9abe2b589d8df6d8db3b"
+    },
+    {
+      "path": "data/processed/scherpereel/AB01_squats_1_0lbs_kneeup.json",
+      "size_bytes": 2433447,
+      "sha256": "b31c029f99fbbbbf1a3948d0b220b3d91a0c67ff71c308f5549962e444f3c6c6"
+    },
+    {
+      "path": "data/processed/scherpereel/AB01_squats_1_0lbs_kneeup.csv",
+      "size_bytes": 654730,
+      "sha256": "dba76a694a6aa3a6fb8e871a7a4331ff259d4d04f23e8e6d3f11ea071d845655"
+    },
+    {
+      "path": "data/processed/scherpereel/AB01_squats_1_0lbs_provenance.json",
+      "size_bytes": 5967,
+      "sha256": "7ce2bc24436048f35691ad41b0c4c116643830af446369fbfe52a45a2547d1bd"
+    }
+  ]
+}

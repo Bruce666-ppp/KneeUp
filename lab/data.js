@@ -11,7 +11,10 @@ export function baseline(){
 
 const origins=['public_real','camera_real','hardware_real','synthetic','simulation','original_project']
 const numbers=['timestamp','raw_time','left_knee_angle','right_knee_angle','pose_confidence',
- 'pressure_left','pressure_right','pressure_single','pressure_time','fatigue','speed','si','emg']
+ 'pressure_left','pressure_right','pressure_single','pressure_time','fatigue','speed','si','emg',
+ 'derived_left_angular_velocity','derived_right_angular_velocity','source_knee_angle_l_deg',
+ 'source_knee_angle_r_deg','source_knee_velocity_l_deg_s','source_knee_velocity_r_deg_s',
+ 'source_activity_flag_l','source_activity_flag_r']
 export function validate(x,prev){
   for(const k of ['session_id','trial_id','source_id','clock','data_origin'])
     if(typeof x[k]!=='string'||!x[k].trim()||/^[=+@\-\s]|\r|\n/.test(x[k])) throw Error('Missing or invalid field: '+k)
@@ -114,5 +117,5 @@ export function read(text){
   const inputs=list.map(r=>r.input??r)
   if(list.some(r=>r.config&&JSON.stringify(r.config)!==JSON.stringify(doc.config??list[0].config))) throw Error('Use a single configuration per trial.')
   inputs.forEach((r,i)=>validate(r,inputs[i-1]))
-  return {inputs,config:doc.config??list[0].config}
+  return {inputs,config:doc.config??list[0].config,provenance:doc.provenance??null}
 }

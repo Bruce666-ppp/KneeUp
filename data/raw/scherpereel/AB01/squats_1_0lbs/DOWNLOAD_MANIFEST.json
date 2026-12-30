@@ -1,0 +1,62 @@
+{
+  "source_url": "https://repository.gatech.edu/server/api/core/bitstreams/03f9679f-28ce-4d8b-b195-4b3b1aa4adc9/content",
+  "archive": "ProcessedData.zip",
+  "archive_size_bytes": 13378286332,
+  "archive_md5": "3d8e5dbd208da9c0030c6d117e2e33a1",
+  "files": [
+    {
+      "file": "AB01_squats_1_0lbs_activity_flag.csv",
+      "compressed_bytes": 2841,
+      "uncompressed_bytes": 28626,
+      "zip_lfh_offset": 844837025,
+      "zip_crc32": "84d53bb1",
+      "sha256": "22179b3bd01202352a184981183e544a13a2319c0ba29969b61b600eb08b95a4",
+      "downloaded_utc": "2026-12-30T05:36:24.031634+00:00"
+    },
+    {
+      "file": "AB01_squats_1_0lbs_angle.csv",
+      "compressed_bytes": 162742,
+      "uncompressed_bytes": 385740,
+      "zip_lfh_offset": 844839951,
+      "zip_crc32": "67f09c14",
+      "sha256": "eeda45487384755682226d0f86440d4186f3d363e0fcba1a9cd5b515c160cff4",
+      "downloaded_utc": "2026-12-30T05:36:25.644918+00:00"
+    },
+    {
+      "file": "AB01_squats_1_0lbs_emg.csv",
+      "compressed_bytes": 3477134,
+      "uncompressed_bytes": 8834278,
+      "zip_lfh_offset": 845002770,
+      "zip_crc32": "39c83313",
+      "sha256": "134bf28adc06a925ebce9fcdcb9425ac4ae0c2d2f14c1b101c42f72261c2755a",
+      "downloaded_utc": "2026-12-30T05:36:28.909557+00:00"
+    },
+    {
+      "file": "AB01_squats_1_0lbs_grf.csv",
+      "compressed_bytes": 96989,
+      "uncompressed_bytes": 281397,
+      "zip_lfh_offset": 848479979,
+      "zip_crc32": "1149c7c4",
+      "sha256": "12d639eff0eb3c4a77d7ede644fbe3024f3028b140d84f54d85ebf93bca06d17",
+      "downloaded_utc": "2026-12-30T05:36:30.400554+00:00"
+    },
+    {
+      "file": "AB01_squats_1_0lbs_imu_real.csv",
+      "compressed_bytes": 977437,
+      "uncompressed_bytes": 2124074,
+      "zip_lfh_offset": 848577043,
+      "zip_crc32": "89887e91",
+      "sha256": "b7d04d98c273d238c05f0ed903674a2735f2ae8cc9bc7558f7afbf016691a9ed",
+      "downloaded_utc": "2026-12-30T05:36:48.149175+00:00"
+    },
+    {
+      "file": "AB01_squats_1_0lbs_velocity.csv",
+      "compressed_bytes": 251681,
+      "uncompressed_bytes": 543499,
+      "zip_lfh_offset": 851330731,
+      "zip_crc32": "da4aa0f8",
+      "sha256": "638ad76047ae0222ff54343e98a9d6abb9701d0e0a81b4f26f83b0ba85931dcd",
+      "downloaded_utc": "2026-12-30T05:36:49.862741+00:00"
+    }
+  ]
+}

@@ -16,13 +16,19 @@ export function experiment(options,extra={}){
     const ref=Math.floor(elapsed/3000)%2?0.56:0.36
     const sim=c.virtual?plant(t,ref,f):{reference:null,delayed_reference:null}
     const clean={session_id:input.session_id,trial_id:input.trial_id,source_id:input.source_id,
+      ...(input.subject_id!=null?{subject_id:input.subject_id}:{}),
       timestamp:t,raw_time:input.raw_time,clock:input.clock,data_origin:input.data_origin,
       original_kind:input.original_kind??null,activity:input.activity,baseline:input.baseline??null,
       left_knee_angle:input.left_knee_angle,right_knee_angle:input.right_knee_angle,
       pose_confidence:input.pose_confidence??null,si:input.si??null,fatigue:input.fatigue??null,
       speed:input.speed??null,pressure_left:input.pressure_left??null,pressure_right:input.pressure_right??null,
+      ...(input.pressure_single!=null?{pressure_single:input.pressure_single}:{}),
       pressure_time:input.pressure_time??null,pressure_source:input.pressure_source??'none',
-      pressure_unit:input.pressure_unit??null,...(input.emg!=null?{emg:input.emg,emg_unit:input.emg_unit}:{})}
+      pressure_unit:input.pressure_unit??null,...(input.emg!=null?{emg:input.emg,emg_unit:input.emg_unit}:{}),
+      ...(Object.hasOwn(input,'derived_left_angular_velocity')?{derived_left_angular_velocity:input.derived_left_angular_velocity}:{}),
+      ...(Object.hasOwn(input,'derived_right_angular_velocity')?{derived_right_angular_velocity:input.derived_right_angular_velocity}:{}),
+      ...(Object.hasOwn(input,'source_activity_flag_l')?{source_activity_flag_l:input.source_activity_flag_l}:{}),
+      ...(Object.hasOwn(input,'source_activity_flag_r')?{source_activity_flag_r:input.source_activity_flag_r}:{})}
     const observed=disturb(clean,sim,f)
     const state=pose(observed),issues=pressure(observed)
     const reasons=[state.pose_issue,...issues].filter(Boolean)

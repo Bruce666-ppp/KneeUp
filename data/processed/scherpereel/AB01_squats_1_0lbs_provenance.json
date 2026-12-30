@@ -1,0 +1,139 @@
+{
+  "schema_version": "03a.1",
+  "dataset_name": "Scherpereel et al. (2023) Lower-Limb Biomechanics Dataset",
+  "dataset_doi": "10.1038/s41597-023-02840-6",
+  "archive_doi": "10.35090/gatech/70296",
+  "license": "CC-BY-4.0",
+  "redistribution_permitted": true,
+  "attribution": "Scherpereel, K., Molinaro, D., Inan, O., Shepherd, M., & Young, A. (2023). A human lower-limb biomechanics and wearable sensors dataset during cyclic and non-cyclic activities. Scientific Data, 10, 932. https://doi.org/10.1038/s41597-023-02840-6",
+  "subject_id": "AB01",
+  "session_id": "scherpereel-v1",
+  "trial_id": "squats_1_0lbs",
+  "activity_code_mapped": "standup",
+  "angle_unit_source": "deg",
+  "angle_unit_output": "deg",
+  "angle_convention_source": "opensim_neg_flexion",
+  "angle_transform": "kneeup_interior_deg = 180.0 + opensim_knee_angle_deg",
+  "velocity_derivation": "First-order backward finite difference on converted KneeUp interior angles: (theta[i] - theta[i-1]) / dt_s; null at index 0 or when either endpoint is null.",
+  "downsample_step": 1,
+  "output_row_count": 2501,
+  "duration_ms": 12500.0,
+  "missing_counts": {
+    "left_knee_angle": 0,
+    "right_knee_angle": 0,
+    "pose_confidence": 2501,
+    "pressure_left": 2501,
+    "pressure_right": 2501
+  },
+  "channel_classification": {
+    "measured": [
+      "source_knee_angle_l_deg (OpenSim IK from Vicon optical mocap)",
+      "source_knee_angle_r_deg (OpenSim IK from Vicon optical mocap)",
+      "source_activity_flag_l (binary trial-activity mask, NOT 4-class phase)",
+      "source_activity_flag_r (binary trial-activity mask, NOT 4-class phase)"
+    ],
+    "measured_external_not_merged": [
+      "emg.csv (16 ch, V, 2000 Hz upsampled from 1259 Hz)",
+      "imu_real.csv (Delsys accel m/s^2 & gyro deg/s, 200 Hz resampled from 148.6 Hz)",
+      "grf.csv (force-plate GRF, N, 200 Hz \u2014 NOT pneumatic brace pressure)"
+    ],
+    "derived": [
+      "left_knee_angle (180 + source_knee_angle_l_deg)",
+      "right_knee_angle (180 + source_knee_angle_r_deg)",
+      "derived_left_angular_velocity (backward finite diff, deg/s)",
+      "derived_right_angular_velocity (backward finite diff, deg/s)",
+      "source_knee_velocity_l_deg_s (dataset-supplied velocity CSV; see audit discrepancy)",
+      "source_knee_velocity_r_deg_s (dataset-supplied velocity CSV; see audit discrepancy)"
+    ],
+    "simulated": [],
+    "unavailable": [
+      "pose_confidence (MediaPipe visibility proxy absent in optical mocap)",
+      "pressure_left (no pneumatic brace chamber pressure sensor)",
+      "pressure_right (no pneumatic brace chamber pressure sensor)",
+      "pressure_single (no pneumatic brace chamber pressure sensor)",
+      "4-class movement_phase ground-truth labels (STANDING/DESCENDING/HOLDING/ASCENDING)"
+    ]
+  },
+  "limitations": [
+    "Single healthy young adult trial (AB01); not representative of older adults or knee pathology.",
+    "No pneumatic brace chamber pressure is recorded; GRF is excluded from brace pressure fields.",
+    "No pose_confidence exists; KneeUp V2 legitimately reports POSE_UNCERTAIN and ABSTAIN.",
+    "activity_flag is binary active/inactive only, not a 4-class movement-phase label.",
+    "No independent ground-truth optimal assistance level exists."
+  ],
+  "timestamp_audit_source": {
+    "row_count": 2501,
+    "t_start_s": 46.5,
+    "t_end_s": 59.0,
+    "span_s": 12.5,
+    "dt_min_ms": 5.0,
+    "dt_max_ms": 5.0,
+    "dt_mean_ms": 5.0,
+    "effective_hz": 200.0,
+    "unique_dt_ms_count": 1,
+    "unique_dt_ms_sample": [
+      5.0
+    ],
+    "non_monotonic_count": 0,
+    "duplicate_count": 0
+  },
+  "source_files": [
+    {
+      "filename": "AB01_squats_1_0lbs_angle.csv",
+      "role": "primary_measured_kinematics",
+      "included_in_kneeup_rows": true,
+      "size_bytes": 385740,
+      "sha256": "eeda45487384755682226d0f86440d4186f3d363e0fcba1a9cd5b515c160cff4"
+    },
+    {
+      "filename": "AB01_squats_1_0lbs_velocity.csv",
+      "role": "source_derived_velocity_reference",
+      "included_in_kneeup_rows": true,
+      "size_bytes": 543499,
+      "sha256": "638ad76047ae0222ff54343e98a9d6abb9701d0e0a81b4f26f83b0ba85931dcd"
+    },
+    {
+      "filename": "AB01_squats_1_0lbs_activity_flag.csv",
+      "role": "independent_binary_trial_activity_mask",
+      "included_in_kneeup_rows": true,
+      "size_bytes": 28626,
+      "sha256": "22179b3bd01202352a184981183e544a13a2319c0ba29969b61b600eb08b95a4"
+    },
+    {
+      "filename": "AB01_squats_1_0lbs_emg.csv",
+      "role": "measured_multichannel_emg_external",
+      "included_in_kneeup_rows": false,
+      "note": "16-channel sEMG in Volts at 2000 Hz (natively 1259 Hz upsampled); not collapsed to single scalar.",
+      "size_bytes": 8834278,
+      "sha256": "134bf28adc06a925ebce9fcdcb9425ac4ae0c2d2f14c1b101c42f72261c2755a"
+    },
+    {
+      "filename": "AB01_squats_1_0lbs_grf.csv",
+      "role": "measured_grf_external_NOT_brace_pressure",
+      "included_in_kneeup_rows": false,
+      "note": "Force-plate ground reaction force in Newtons; NEVER mapped to pneumatic brace chamber pressure.",
+      "size_bytes": 281397,
+      "sha256": "12d639eff0eb3c4a77d7ede644fbe3024f3028b140d84f54d85ebf93bca06d17"
+    },
+    {
+      "filename": "AB01_squats_1_0lbs_imu_real.csv",
+      "role": "measured_imu_external",
+      "included_in_kneeup_rows": false,
+      "note": "Delsys accel (m/s^2) and gyro (deg/s) at 200 Hz (natively 148.6 Hz resampled); not consumed by current V1/V2 schema.",
+      "size_bytes": 2124074,
+      "sha256": "b7d04d98c273d238c05f0ed903674a2735f2ae8cc9bc7558f7afbf016691a9ed"
+    }
+  ],
+  "output_files": [
+    {
+      "filename": "AB01_squats_1_0lbs_kneeup.json",
+      "size_bytes": 2433447,
+      "sha256": "b31c029f99fbbbbf1a3948d0b220b3d91a0c67ff71c308f5549962e444f3c6c6"
+    },
+    {
+      "filename": "AB01_squats_1_0lbs_kneeup.csv",
+      "size_bytes": 654730,
+      "sha256": "dba76a694a6aa3a6fb8e871a7a4331ff259d4d04f23e8e6d3f11ea071d845655"
+    }
+  ]
+}

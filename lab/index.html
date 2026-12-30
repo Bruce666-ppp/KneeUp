@@ -42,11 +42,13 @@
     </div>
   </div>
   <div class="provenance"><strong id="source"></strong><span id="pressure"></span><span id="scenario"></span><a class="jump" href="#analysis">Sensor Inputs ↓</a><a class="jump" href="#faults">Fault Injection ↓</a><a href="#results">Results &amp; Export ↓</a></div>
+  <div id="trial-meta" class="trial-meta" hidden></div>
   <div id="message" role="status"></div>
   <div class="workspace">
     <aside class="panel">
       <h2><span>01</span> Experiment Inputs</h2>
       <button class="btn btn-primary" id="demo">Generate Squat Sample</button>
+      <button class="btn btn-ghost" id="public-trial">Load Public Trial (CC BY 4.0)</button>
       <button class="btn btn-ghost" id="camera">Enable Camera</button>
       <label class="btn btn-ghost file">Import Data or Settings<input type="file" id="file" accept=".csv,.json,.jsonl"></label>
       <button class="btn btn-ghost" id="stop">Stop Capture / Replay</button>

@@ -15,6 +15,8 @@ h1{font-size:clamp(40px,5vw,64px);line-height:1.06;letter-spacing:-.035em;margin
 #pressure.sim{color:var(--warn);background:var(--status-warn-bg);border-color:#f0b34e50}
 .provenance{border-block:1px solid var(--carbon-700);margin:30px 0 20px;padding:16px 0}
 .provenance a{margin-left:auto}
+.trial-meta{background:var(--carbon-900);border:1px solid var(--carbon-700);border-radius:var(--radius);padding:14px 18px;margin:-8px 0 20px;font-size:13px;line-height:1.6;color:var(--gray-200);overflow-wrap:anywhere}
+.trial-meta strong{color:white}
 #message:not(:empty){margin-bottom:16px;color:var(--cobalt-150);overflow-wrap:anywhere}
 #message[data-error=true]{color:var(--warn)}
 .workspace{grid-template-columns:326px minmax(0,1fr);gap:20px;align-items:start}

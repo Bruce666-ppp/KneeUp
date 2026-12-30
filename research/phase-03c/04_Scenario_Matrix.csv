@@ -1,0 +1,13 @@
+scenario_id,name,synthetic_pressure,synthetic_confidence,seeds,fault_type,fault_params,expected_mechanism_check,severity
+S00,Real motion only,false,none,"7",none,"No synthetic signals; pure Phase 03B anchor",V1 Common & V2 abstain 100%,baseline
+S01,Nominal synthetic inputs,true,"uniform [0.85,0.99]","7,17,29",none,"rise=400ms fall=650ms delay=180ms noise=0.008",High nominal coverage expected (except startup & natural motion flags),nominal
+S02,Low-amplitude noise,true,"uniform [0.85,0.99]","7,17,29",noise,"angleNoise=1.0deg pressureNoise=0.02",Small stability perturbation,low
+S03,High-amplitude noise,true,"uniform [0.85,0.99]","7,17,29",noise,"angleNoise=5.0deg pressureNoise=0.08",Elevated velocity/angle-jump/pressure rejections,high
+S04,Intermittent dropout,true,"uniform [0.85,0.99]","7,17,29",intermittent_drop,"300ms pressure drop every 1500ms in fault window",Repeated HOLD/ABSTAIN transitions and recovery,medium
+S05,Complete pressure loss,true,"uniform [0.85,0.99]","7",drop,"pressure_left=pressure_right=null in fault window",HOLD (<250ms) then ABSTAIN then recovery,high
+S06,Low synthetic pose confidence,true,"uniform [0.85,0.99]","7",low_conf,"pose_confidence=0.30 in fault window (<0.55 gate)",Immediate ABSTAIN (POSE_UNCERTAIN) then recovery,medium
+S07,Frozen pressure signal,true,"uniform [0.85,0.99]","7",freeze,"Repeat pre-fault pressure with advancing pressure_time",FREEZE_SUSPECT after >=600ms then ABSTAIN,medium
+S08,Gradual sensor drift,true,"uniform [0.85,0.99]","7",drift,"Linear +0.35 normalized pressure drift clamped [0,1] in window",TRACKING error when |avg-ref|>0.24 (tests drift sensitivity),medium
+S09,Signal latency,true,"uniform [0.85,0.99]","7",delay,"Freeze both pressure value and pressure_time in window",STALE after >300ms age then ABSTAIN then recovery,medium
+S10,Out-of-range pressure,true,"uniform [0.85,0.99]","7",pressure,"pressure_left=1.4 in fault window",Immediate latched STOP_SIMULATION (no recovery),critical
+S11,Combined sensor faults,true,"uniform [0.85,0.99]","7,17,29",combined,"conf=0.40 + angleNoise=3deg + pNoise=0.05 + periodic conflict/drop",Compound rejection and recovery behavior,critical
