@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset &amp; Results · KneeUp Research Lab</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="research.css">
+<script defer src="../js/site.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="../"><img src="../assets/logo-en.svg" alt="KneeUp home"></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-toggle" aria-controls="site-menu" aria-expanded="false">Menu</button>
+      <a class="nav-compact" aria-current="page" href="./">Research Lab</a>
+      <div class="nav-menu" id="site-menu">
+        <a href="../">Home</a>
+        <a href="../#lab">3D Laboratory</a>
+        <a class="research-link" aria-current="page" href="./">Research Lab</a>
+        <a href="../#apps">App Ecosystem</a>
+        <a href="../#live">Live Demo</a>
+        <a href="../apps.html#/patient">Patient</a>
+        <a href="../apps.html#/coach">Coach</a>
+        <a class="nav-cta" href="../3d.html">Open 3D Viewer</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="intro">
+    <div>
+      <a class="back" href="./">← Back to Research Lab</a>
+      <h1>Dataset &amp; Results</h1>
+      <p>Replay public motion trials from 12 subjects, test synthetic sensor faults and read the benchmark results.</p>
+    </div>
+    <div class="notice">
+      <div class="badges"><span>RESEARCH PROTOTYPE</span><span>NOT CLINICALLY VALIDATED</span></div>
+      <p>Levels are software values only. No pump or brace is connected.</p>
+    </div>
+  </div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="replay" aria-selected="true">Real Motion Replay</button>
+    <button role="tab" data-tab="fault" aria-selected="false">Synthetic Fault Benchmark</button>
+    <button role="tab" data-tab="results" aria-selected="false">Research Results</button>
+  </div>
+  <div id="message" role="status"></div>
+
+  <div id="player">
+    <section class="panel">
+      <h2>Dataset Explorer</h2>
+      <div class="controls">
+        <label>Subject<select id="subject"></select></label>
+        <label>Activity<select id="activity"></select></label>
+        <label>Trial<select id="trial"></select></label>
+      </div>
+      <dl id="meta"></dl>
+    </section>
+    <section class="panel synthetic" id="faultbar" hidden>
+      <strong class="banner">SYNTHETIC SENSOR INPUTS</strong>
+      <p>Real knee angles with generated pressure and pose confidence. This is not a hardware experiment.</p>
+      <div class="controls">
+        <label>Fault Type<select id="scenario"></select></label>
+        <label>Severity<select id="severity"><option value="0.5">0.5×</option><option value="1" selected>1× (protocol)</option><option value="2">2×</option></select></label>
+        <label>Random Seed<input id="seed" type="number" min="0" step="1" value="7"></label>
+      </div>
+      <p id="scnote"></p>
+      <div class="scroll"><table id="response"></table></div>
+    </section>
+    <section class="panel">
+      <div class="row"><h2 id="playtitle">Real Motion Replay</h2><strong id="clock"></strong></div>
+      <p class="hint">Preview computed in your browser at 50 Hz. Published statistics use 200 Hz, so decisions can differ.</p>
+      <div class="controls playback">
+        <button class="btn btn-primary" id="play">Play</button>
+        <input id="seek" type="range" min="0" value="0" aria-label="Timeline">
+        <label>Speed<select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <label>View<select id="view"><option value="15">15 s</option><option value="0">Full trial</option></select></label>
+      </div>
+      <div id="charts"></div>
+    </section>
+    <section class="panel">
+      <h2>Model Comparison</h2>
+      <p class="hint">Same time axis and 0–50 scale. A gap means no output (ABSTAIN or STOP), which is different from a level of 0.</p>
+      <div id="models"></div>
+    </section>
+  </div>
+
+  <div id="results" hidden></div>
+</main>
+<script type="module" src="research.js"></script>
+</body>
+</html>

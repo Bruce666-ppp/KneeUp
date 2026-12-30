@@ -12,7 +12,7 @@ export function serve(port=7212){
       let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname)
       path=path.replaceAll('//','/')
       if(path.endsWith('/'))path+='index.html'
-      if(!/^\/(lab|vendor|css|js|assets|meniscus)\/|^\/data\/processed\/|^\/[\w-]+\.html$/.test(path)||
+      if(!/^\/(lab|vendor|css|js|assets|meniscus)\/|^\/data\/(processed|benchmark)\/|^\/scripts\/synthetic_sensor_benchmark\.mjs$|^\/[\w-]+\.html$/.test(path)||
         /[\\:#?%]|\/\.|\/\//.test(path)||!Object.hasOwn(types,extname(path)))throw Error()
       const file=fileURLToPath(new URL('..'+path,import.meta.url))
       if(!(await stat(file)).isFile())throw Error()
