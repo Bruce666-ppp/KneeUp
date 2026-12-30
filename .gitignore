@@ -3,3 +3,4 @@ node_modules/
 *.log
 data/raw/
 __pycache__/
+data/processed/scherpereel_03b/

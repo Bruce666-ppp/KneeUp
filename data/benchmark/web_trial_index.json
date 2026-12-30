@@ -1,0 +1,1022 @@
+{
+  "dataset": "Scherpereel et al. (2023)",
+  "paper_doi": "10.1038/s41597-023-02840-6",
+  "archive_doi": "10.35090/gatech/70296",
+  "license": "CC-BY-4.0",
+  "citation": "Scherpereel, K., Molinaro, D., Inan, O., Shepherd, M., & Young, A. (2023). Scientific Data, 10, 932. https://doi.org/10.1038/s41597-023-02840-6",
+  "subject_count": 12,
+  "trial_count": 36,
+  "total_duration_s": 1448.7,
+  "native_hz": 200,
+  "web_replay_hz": 50,
+  "trials": [
+    {
+      "id": "AB01__sit_to_stand_1_short-noarm",
+      "subject_id": "AB01",
+      "subject_mass_kg": 78.9,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "dev",
+      "duration_s": 102.0,
+      "frames_200hz": 20401,
+      "frames_50hz": 5101,
+      "knee_l_rom": 91.2,
+      "knee_r_rom": 91.5,
+      "asym_max_deg": 10.55,
+      "cycle_count": 50,
+      "path": "data/benchmark/trials_50hz/AB01/AB01_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 3053860,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB01__squats_1_0lbs",
+      "subject_id": "AB01",
+      "subject_mass_kg": 78.9,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "dev",
+      "duration_s": 12.5,
+      "frames_200hz": 2501,
+      "frames_50hz": 626,
+      "knee_l_rom": 138.7,
+      "knee_r_rom": 137.89,
+      "asym_max_deg": 25.62,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB01/AB01_squats_1_0lbs_50hz.json",
+      "bytes": 360306,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB01__squats_1_25lbs",
+      "subject_id": "AB01",
+      "subject_mass_kg": 78.9,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "dev",
+      "duration_s": 15.0,
+      "frames_200hz": 3001,
+      "frames_50hz": 751,
+      "knee_l_rom": 136.38,
+      "knee_r_rom": 134.58,
+      "asym_max_deg": 22.22,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB01/AB01_squats_1_25lbs_50hz.json",
+      "bytes": 432962,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB02__sit_to_stand_1_short-noarm",
+      "subject_id": "AB02",
+      "subject_mass_kg": 82.2,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "dev",
+      "duration_s": 160.0,
+      "frames_200hz": 32001,
+      "frames_50hz": 8001,
+      "knee_l_rom": 106.61,
+      "knee_r_rom": 106.18,
+      "asym_max_deg": 21.81,
+      "cycle_count": 47,
+      "path": "data/benchmark/trials_50hz/AB02/AB02_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 4794516,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB02__squats_1_0lbs",
+      "subject_id": "AB02",
+      "subject_mass_kg": 82.2,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "dev",
+      "duration_s": 14.7,
+      "frames_200hz": 2941,
+      "frames_50hz": 736,
+      "knee_l_rom": 136.18,
+      "knee_r_rom": 136.67,
+      "asym_max_deg": 12.82,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB02/AB02_squats_1_0lbs_50hz.json",
+      "bytes": 423692,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB02__squats_1_25lbs",
+      "subject_id": "AB02",
+      "subject_mass_kg": 82.2,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "dev",
+      "duration_s": 15.0,
+      "frames_200hz": 3001,
+      "frames_50hz": 751,
+      "knee_l_rom": 135.1,
+      "knee_r_rom": 136.0,
+      "asym_max_deg": 11.99,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB02/AB02_squats_1_25lbs_50hz.json",
+      "bytes": 433330,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB03__sit_to_stand_1_short-noarm",
+      "subject_id": "AB03",
+      "subject_mass_kg": 113.5,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "dev",
+      "duration_s": 96.0,
+      "frames_200hz": 19201,
+      "frames_50hz": 4801,
+      "knee_l_rom": 98.13,
+      "knee_r_rom": 92.65,
+      "asym_max_deg": 28.72,
+      "cycle_count": 30,
+      "path": "data/benchmark/trials_50hz/AB03/AB03_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 2871741,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB03__squats_1_0lbs",
+      "subject_id": "AB03",
+      "subject_mass_kg": 113.5,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "dev",
+      "duration_s": 13.0,
+      "frames_200hz": 2601,
+      "frames_50hz": 651,
+      "knee_l_rom": 73.97,
+      "knee_r_rom": 67.49,
+      "asym_max_deg": 33.34,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB03/AB03_squats_1_0lbs_50hz.json",
+      "bytes": 374752,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB03__squats_1_25lbs",
+      "subject_id": "AB03",
+      "subject_mass_kg": 113.5,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "dev",
+      "duration_s": 14.0,
+      "frames_200hz": 2801,
+      "frames_50hz": 701,
+      "knee_l_rom": 75.75,
+      "knee_r_rom": 67.43,
+      "asym_max_deg": 41.76,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB03/AB03_squats_1_25lbs_50hz.json",
+      "bytes": 404354,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB05__sit_to_stand_1_short-noarm",
+      "subject_id": "AB05",
+      "subject_mass_kg": 71.5,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "dev",
+      "duration_s": 94.0,
+      "frames_200hz": 18801,
+      "frames_50hz": 4701,
+      "knee_l_rom": 104.89,
+      "knee_r_rom": 104.46,
+      "asym_max_deg": 21.81,
+      "cycle_count": 30,
+      "path": "data/benchmark/trials_50hz/AB05/AB05_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 2814430,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB05__squats_1_25lbs",
+      "subject_id": "AB05",
+      "subject_mass_kg": 71.5,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "dev",
+      "duration_s": 24.0,
+      "frames_200hz": 4801,
+      "frames_50hz": 1201,
+      "knee_l_rom": 119.17,
+      "knee_r_rom": 120.9,
+      "asym_max_deg": 10.63,
+      "cycle_count": 6,
+      "path": "data/benchmark/trials_50hz/AB05/AB05_squats_1_25lbs_50hz.json",
+      "bytes": 691715,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB05__squats_2_0lbs",
+      "subject_id": "AB05",
+      "subject_mass_kg": 71.5,
+      "trial_id": "squats_2_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "dev",
+      "duration_s": 16.0,
+      "frames_200hz": 3201,
+      "frames_50hz": 801,
+      "knee_l_rom": 99.35,
+      "knee_r_rom": 100.78,
+      "asym_max_deg": 11.4,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB05/AB05_squats_2_0lbs_50hz.json",
+      "bytes": 459934,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB06__sit_to_stand_1_short-noarm",
+      "subject_id": "AB06",
+      "subject_mass_kg": 79.1,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 74.0,
+      "frames_200hz": 14801,
+      "frames_50hz": 3701,
+      "knee_l_rom": 112.27,
+      "knee_r_rom": 109.44,
+      "asym_max_deg": 31.53,
+      "cycle_count": 29,
+      "path": "data/benchmark/trials_50hz/AB06/AB06_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 2216689,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB06__squats_1_0lbs",
+      "subject_id": "AB06",
+      "subject_mass_kg": 79.1,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 26.0,
+      "frames_200hz": 5201,
+      "frames_50hz": 1301,
+      "knee_l_rom": 127.88,
+      "knee_r_rom": 125.12,
+      "asym_max_deg": 14.22,
+      "cycle_count": 9,
+      "path": "data/benchmark/trials_50hz/AB06/AB06_squats_1_0lbs_50hz.json",
+      "bytes": 748046,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB06__squats_1_25lbs",
+      "subject_id": "AB06",
+      "subject_mass_kg": 79.1,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 27.0,
+      "frames_200hz": 5401,
+      "frames_50hz": 1351,
+      "knee_l_rom": 132.12,
+      "knee_r_rom": 140.07,
+      "asym_max_deg": 23.49,
+      "cycle_count": 9,
+      "path": "data/benchmark/trials_50hz/AB06/AB06_squats_1_25lbs_50hz.json",
+      "bytes": 778707,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB07__sit_to_stand_1_short-noarm",
+      "subject_id": "AB07",
+      "subject_mass_kg": 62.3,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 73.0,
+      "frames_200hz": 14601,
+      "frames_50hz": 3651,
+      "knee_l_rom": 94.49,
+      "knee_r_rom": 99.98,
+      "asym_max_deg": 9.05,
+      "cycle_count": 30,
+      "path": "data/benchmark/trials_50hz/AB07/AB07_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 2186518,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB07__squats_1_0lbs",
+      "subject_id": "AB07",
+      "subject_mass_kg": 62.3,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 15.5,
+      "frames_200hz": 3101,
+      "frames_50hz": 776,
+      "knee_l_rom": 133.01,
+      "knee_r_rom": 134.92,
+      "asym_max_deg": 11.9,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB07/AB07_squats_1_0lbs_50hz.json",
+      "bytes": 446348,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB07__squats_1_25lbs",
+      "subject_id": "AB07",
+      "subject_mass_kg": 62.3,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 15.0,
+      "frames_200hz": 3001,
+      "frames_50hz": 751,
+      "knee_l_rom": 138.84,
+      "knee_r_rom": 137.97,
+      "asym_max_deg": 12.01,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB07/AB07_squats_1_25lbs_50hz.json",
+      "bytes": 433127,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB08__sit_to_stand_1_short-noarm",
+      "subject_id": "AB08",
+      "subject_mass_kg": 87.6,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 84.0,
+      "frames_200hz": 16801,
+      "frames_50hz": 4201,
+      "knee_l_rom": 97.54,
+      "knee_r_rom": 93.49,
+      "asym_max_deg": 29.37,
+      "cycle_count": 29,
+      "path": "data/benchmark/trials_50hz/AB08/AB08_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 2514763,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB08__squats_1_0lbs",
+      "subject_id": "AB08",
+      "subject_mass_kg": 87.6,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 20.0,
+      "frames_200hz": 4001,
+      "frames_50hz": 1001,
+      "knee_l_rom": 111.72,
+      "knee_r_rom": 104.92,
+      "asym_max_deg": 29.02,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB08/AB08_squats_1_0lbs_50hz.json",
+      "bytes": 575321,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB08__squats_1_25lbs",
+      "subject_id": "AB08",
+      "subject_mass_kg": 87.6,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 14.0,
+      "frames_200hz": 2801,
+      "frames_50hz": 701,
+      "knee_l_rom": 116.06,
+      "knee_r_rom": 110.93,
+      "asym_max_deg": 17.18,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB08/AB08_squats_1_25lbs_50hz.json",
+      "bytes": 404449,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB09__sit_to_stand_1_short-noarm",
+      "subject_id": "AB09",
+      "subject_mass_kg": 84.1,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 89.0,
+      "frames_200hz": 17801,
+      "frames_50hz": 4451,
+      "knee_l_rom": 93.0,
+      "knee_r_rom": 96.06,
+      "asym_max_deg": 27.16,
+      "cycle_count": 30,
+      "path": "data/benchmark/trials_50hz/AB09/AB09_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 2667157,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB09__squats_1_0lbs",
+      "subject_id": "AB09",
+      "subject_mass_kg": 84.1,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 17.0,
+      "frames_200hz": 3401,
+      "frames_50hz": 851,
+      "knee_l_rom": 128.93,
+      "knee_r_rom": 134.05,
+      "asym_max_deg": 10.85,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB09/AB09_squats_1_0lbs_50hz.json",
+      "bytes": 489510,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB09__squats_1_25lbs",
+      "subject_id": "AB09",
+      "subject_mass_kg": 84.1,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 15.0,
+      "frames_200hz": 3001,
+      "frames_50hz": 751,
+      "knee_l_rom": 126.32,
+      "knee_r_rom": 126.59,
+      "asym_max_deg": 14.79,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB09/AB09_squats_1_25lbs_50hz.json",
+      "bytes": 433339,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB10__sit_to_stand_1_short-noarm",
+      "subject_id": "AB10",
+      "subject_mass_kg": 67.5,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 59.0,
+      "frames_200hz": 11801,
+      "frames_50hz": 2951,
+      "knee_l_rom": 108.3,
+      "knee_r_rom": 110.71,
+      "asym_max_deg": 21.95,
+      "cycle_count": 30,
+      "path": "data/benchmark/trials_50hz/AB10/AB10_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 1768664,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB10__squats_1_0lbs",
+      "subject_id": "AB10",
+      "subject_mass_kg": 67.5,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 13.0,
+      "frames_200hz": 2601,
+      "frames_50hz": 651,
+      "knee_l_rom": 111.73,
+      "knee_r_rom": 116.37,
+      "asym_max_deg": 20.71,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB10/AB10_squats_1_0lbs_50hz.json",
+      "bytes": 374729,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB10__squats_1_25lbs",
+      "subject_id": "AB10",
+      "subject_mass_kg": 67.5,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 15.0,
+      "frames_200hz": 3001,
+      "frames_50hz": 751,
+      "knee_l_rom": 121.23,
+      "knee_r_rom": 122.14,
+      "asym_max_deg": 19.21,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB10/AB10_squats_1_25lbs_50hz.json",
+      "bytes": 433321,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB11__sit_to_stand_1_short-noarm",
+      "subject_id": "AB11",
+      "subject_mass_kg": 65.1,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 81.0,
+      "frames_200hz": 16201,
+      "frames_50hz": 4051,
+      "knee_l_rom": 84.19,
+      "knee_r_rom": 81.09,
+      "asym_max_deg": 11.16,
+      "cycle_count": 28,
+      "path": "data/benchmark/trials_50hz/AB11/AB11_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 2427024,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB11__squats_1_0lbs",
+      "subject_id": "AB11",
+      "subject_mass_kg": 65.1,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 18.0,
+      "frames_200hz": 3601,
+      "frames_50hz": 901,
+      "knee_l_rom": 125.42,
+      "knee_r_rom": 119.55,
+      "asym_max_deg": 15.86,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB11/AB11_squats_1_0lbs_50hz.json",
+      "bytes": 517938,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB11__squats_1_25lbs",
+      "subject_id": "AB11",
+      "subject_mass_kg": 65.1,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 16.0,
+      "frames_200hz": 3201,
+      "frames_50hz": 801,
+      "knee_l_rom": 125.8,
+      "knee_r_rom": 124.43,
+      "asym_max_deg": 24.05,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB11/AB11_squats_1_25lbs_50hz.json",
+      "bytes": 461783,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB12__sit_to_stand_1_short-noarm",
+      "subject_id": "AB12",
+      "subject_mass_kg": 64.0,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 61.0,
+      "frames_200hz": 12201,
+      "frames_50hz": 3051,
+      "knee_l_rom": 87.05,
+      "knee_r_rom": 88.21,
+      "asym_max_deg": 19.03,
+      "cycle_count": 30,
+      "path": "data/benchmark/trials_50hz/AB12/AB12_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 1828451,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB12__squats_1_0lbs",
+      "subject_id": "AB12",
+      "subject_mass_kg": 64.0,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 12.0,
+      "frames_200hz": 2401,
+      "frames_50hz": 601,
+      "knee_l_rom": 130.07,
+      "knee_r_rom": 135.38,
+      "asym_max_deg": 11.17,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB12/AB12_squats_1_0lbs_50hz.json",
+      "bytes": 346283,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB12__squats_1_25lbs",
+      "subject_id": "AB12",
+      "subject_mass_kg": 64.0,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 14.0,
+      "frames_200hz": 2801,
+      "frames_50hz": 701,
+      "knee_l_rom": 128.34,
+      "knee_r_rom": 132.13,
+      "asym_max_deg": 10.62,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB12/AB12_squats_1_25lbs_50hz.json",
+      "bytes": 404429,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB13__sit_to_stand_1_short-noarm",
+      "subject_id": "AB13",
+      "subject_mass_kg": 67.6,
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 66.0,
+      "frames_200hz": 13201,
+      "frames_50hz": 3301,
+      "knee_l_rom": 102.0,
+      "knee_r_rom": 101.2,
+      "asym_max_deg": 12.51,
+      "cycle_count": 30,
+      "path": "data/benchmark/trials_50hz/AB13/AB13_sit_to_stand_1_short-noarm_50hz.json",
+      "bytes": 1977312,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB13__squats_1_0lbs",
+      "subject_id": "AB13",
+      "subject_mass_kg": 67.6,
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 19.0,
+      "frames_200hz": 3801,
+      "frames_50hz": 951,
+      "knee_l_rom": 118.88,
+      "knee_r_rom": 120.95,
+      "asym_max_deg": 15.35,
+      "cycle_count": 5,
+      "path": "data/benchmark/trials_50hz/AB13/AB13_squats_1_0lbs_50hz.json",
+      "bytes": 546570,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    },
+    {
+      "id": "AB13__squats_1_25lbs",
+      "subject_id": "AB13",
+      "subject_mass_kg": 67.6,
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 29.0,
+      "frames_200hz": 5801,
+      "frames_50hz": 1451,
+      "knee_l_rom": 129.07,
+      "knee_r_rom": 129.95,
+      "asym_max_deg": 101.34,
+      "cycle_count": 6,
+      "path": "data/benchmark/trials_50hz/AB13/AB13_squats_1_25lbs_50hz.json",
+      "bytes": 835700,
+      "available": [
+        "OpenSim IK knee angles (L/R)",
+        "Recomputed angular velocity",
+        "Binary activity flag"
+      ],
+      "missing": [
+        "pose_confidence",
+        "Pneumatic brace pressure",
+        "4-class phase labels"
+      ]
+    }
+  ]
+}

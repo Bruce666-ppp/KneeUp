@@ -1,0 +1,8 @@
+# Change manifest after checkpoint 999aecf
+
+- Added data/benchmark/ (quality report, 03B and 03C results, 50 Hz replay trials, attribution).
+- Added data/manifests/trial_manifest_03b.csv and research/phase-03b/03_Trial_Manifest.csv.
+- Added result reports and CSVs under research/phase-03b and research/phase-03c.
+- Added research/PROGRESS.md and this file.
+- .gitignore: excluded the regenerable 200 Hz data.
+- No change to algorithms, thresholds, protocols or benchmark scripts. To fit this machine's disk and memory, unused flat CSVs were dropped after conversion and inputs were read from gzip copies.

@@ -1,0 +1,1464 @@
+{
+  "protocol_version": "03b.protocol.v1",
+  "subjects_n": 12,
+  "trials_n": 36,
+  "total_frames_200hz": 289776,
+  "total_duration_s": 1448.7,
+  "subjects_dev": [
+    "AB01",
+    "AB02",
+    "AB03",
+    "AB05"
+  ],
+  "subjects_holdout": [
+    "AB06",
+    "AB07",
+    "AB08",
+    "AB09",
+    "AB10",
+    "AB11",
+    "AB12",
+    "AB13"
+  ],
+  "scenario_s00": {
+    "scenario_id": "S00",
+    "name": "Real motion only",
+    "severity": "baseline",
+    "seeds": [
+      7
+    ],
+    "total_runs": 36,
+    "subjects_n": 12,
+    "models": {
+      "v1": {
+        "coverage": {
+          "n": 12,
+          "mean": 1,
+          "sd": 0,
+          "median": 1,
+          "iqr": 0,
+          "min": 1,
+          "max": 1
+        },
+        "abstention_rate": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "transitions_per_min": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "changes_per_min": {
+          "n": 12,
+          "mean": 1798.2689,
+          "sd": 1098.2841,
+          "median": 1619.8492,
+          "iqr": 1795.9697,
+          "min": 568.9184,
+          "max": 3584.0952
+        },
+        "total_variation_per_min": {
+          "n": 12,
+          "mean": 89.9134,
+          "sd": 54.9142,
+          "median": 80.9925,
+          "iqr": 89.7985,
+          "min": 28.4459,
+          "max": 179.2048
+        },
+        "oscillation_reversals": {
+          "n": 12,
+          "mean": 8.9167,
+          "sd": 5.7175,
+          "median": 7.6667,
+          "iqr": 6.75,
+          "min": 2.3333,
+          "max": 20.3333
+        },
+        "violations_total": 0,
+        "detect_latency_ms": "N/A",
+        "recovery_latency_ms": "N/A",
+        "runtime_ms_mean": 57.75
+      },
+      "v1_common": {
+        "coverage": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "abstention_rate": {
+          "n": 12,
+          "mean": 1,
+          "sd": 0,
+          "median": 1,
+          "iqr": 0,
+          "min": 1,
+          "max": 1
+        },
+        "transitions_per_min": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "changes_per_min": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "total_variation_per_min": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "oscillation_reversals": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "violations_total": 0,
+        "detect_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "detected_runs": 0,
+          "applicable_runs": 0
+        },
+        "recovery_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "recovered_runs": 0,
+          "applicable_runs": 0
+        },
+        "runtime_ms_mean": 57.75
+      },
+      "v2": {
+        "coverage": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "abstention_rate": {
+          "n": 12,
+          "mean": 1,
+          "sd": 0,
+          "median": 1,
+          "iqr": 0,
+          "min": 1,
+          "max": 1
+        },
+        "transitions_per_min": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "changes_per_min": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "total_variation_per_min": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "oscillation_reversals": {
+          "n": 12,
+          "mean": 0,
+          "sd": 0,
+          "median": 0,
+          "iqr": 0,
+          "min": 0,
+          "max": 0
+        },
+        "violations_total": 0,
+        "detect_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "detected_runs": 0,
+          "applicable_runs": 0
+        },
+        "recovery_latency_ms": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "median": null,
+          "iqr": null,
+          "min": null,
+          "max": null,
+          "recovered_runs": 0,
+          "applicable_runs": 0
+        },
+        "runtime_ms_mean": 57.75
+      }
+    },
+    "paired_diffs_subject_level": {
+      "v2_minus_v1_common_coverage": {
+        "n": 12,
+        "mean": 0,
+        "sd": 0,
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "v2_minus_v1_common_changes_per_min": {
+        "n": 12,
+        "mean": 0,
+        "sd": 0,
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "v2_minus_v1_common_tv_per_min": {
+        "n": 12,
+        "mean": 0,
+        "sd": 0,
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "v2_minus_v1_common_oscillation": {
+        "n": 12,
+        "mean": 0,
+        "sd": 0,
+        "median": 0,
+        "iqr": 0,
+        "min": 0,
+        "max": 0
+      },
+      "v2_minus_v1_coverage": {
+        "n": 12,
+        "mean": -1,
+        "sd": 0,
+        "median": -1,
+        "iqr": 0,
+        "min": -1,
+        "max": -1
+      }
+    }
+  },
+  "trials": [
+    {
+      "subject_id": "AB01",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "dev",
+      "duration_s": 102,
+      "frames": 20401,
+      "v1_coverage": 1,
+      "v1_changes": 126,
+      "v1_changes_per_min": 74.12,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "POSE_UNCERTAIN",
+          20401
+        ],
+        [
+          "PRESSURE_MISSING",
+          20401
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB01",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "dev",
+      "duration_s": 12.5,
+      "frames": 2501,
+      "v1_coverage": 1,
+      "v1_changes": 609,
+      "v1_changes_per_min": 2923.2,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "POSE_UNCERTAIN",
+          2501
+        ],
+        [
+          "PRESSURE_MISSING",
+          2501
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB01",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "dev",
+      "duration_s": 15,
+      "frames": 3001,
+      "v1_coverage": 1,
+      "v1_changes": 536,
+      "v1_changes_per_min": 2144,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "POSE_UNCERTAIN",
+          3001
+        ],
+        [
+          "PRESSURE_MISSING",
+          3001
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB02",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "dev",
+      "duration_s": 160,
+      "frames": 32001,
+      "v1_coverage": 1,
+      "v1_changes": 1590,
+      "v1_changes_per_min": 596.25,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          32001
+        ],
+        [
+          "POSE_UNCERTAIN",
+          31737
+        ],
+        [
+          "ANGLE_RANGE",
+          264
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB02",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "dev",
+      "duration_s": 14.7,
+      "frames": 2941,
+      "v1_coverage": 1,
+      "v1_changes": 286,
+      "v1_changes_per_min": 1167.35,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          2941
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2861
+        ],
+        [
+          "ANGLE_RANGE",
+          80
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB02",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "dev",
+      "duration_s": 15,
+      "frames": 3001,
+      "v1_coverage": 1,
+      "v1_changes": 178,
+      "v1_changes_per_min": 712,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3001
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2893
+        ],
+        [
+          "ANGLE_RANGE",
+          108
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB03",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "dev",
+      "duration_s": 96,
+      "frames": 19201,
+      "v1_coverage": 1,
+      "v1_changes": 2402,
+      "v1_changes_per_min": 1501.25,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "POSE_UNCERTAIN",
+          19201
+        ],
+        [
+          "PRESSURE_MISSING",
+          19201
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB03",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "dev",
+      "duration_s": 13,
+      "frames": 2601,
+      "v1_coverage": 1,
+      "v1_changes": 924,
+      "v1_changes_per_min": 4264.62,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          2601
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2538
+        ],
+        [
+          "ANGLE_RANGE",
+          63
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB03",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "dev",
+      "duration_s": 14,
+      "frames": 2801,
+      "v1_coverage": 1,
+      "v1_changes": 1159,
+      "v1_changes_per_min": 4967.14,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          2801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2762
+        ],
+        [
+          "ANGLE_RANGE",
+          39
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB05",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "dev",
+      "duration_s": 94,
+      "frames": 18801,
+      "v1_coverage": 1,
+      "v1_changes": 1542,
+      "v1_changes_per_min": 984.26,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          18801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          17567
+        ],
+        [
+          "ANGLE_RANGE",
+          1234
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB05",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "dev",
+      "duration_s": 24,
+      "frames": 4801,
+      "v1_coverage": 1,
+      "v1_changes": 154,
+      "v1_changes_per_min": 385,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          4801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          4037
+        ],
+        [
+          "ANGLE_RANGE",
+          764
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB05",
+      "trial_id": "squats_2_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "dev",
+      "duration_s": 16,
+      "frames": 3201,
+      "v1_coverage": 1,
+      "v1_changes": 90,
+      "v1_changes_per_min": 337.5,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3201
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2936
+        ],
+        [
+          "ANGLE_RANGE",
+          265
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB06",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 74,
+      "frames": 14801,
+      "v1_coverage": 1,
+      "v1_changes": 2440,
+      "v1_changes_per_min": 1978.38,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          14801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          14204
+        ],
+        [
+          "ANGLE_RANGE",
+          597
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB06",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 26,
+      "frames": 5201,
+      "v1_coverage": 1,
+      "v1_changes": 620,
+      "v1_changes_per_min": 1430.77,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          5201
+        ],
+        [
+          "POSE_UNCERTAIN",
+          4693
+        ],
+        [
+          "ANGLE_RANGE",
+          508
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB06",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 27,
+      "frames": 5401,
+      "v1_coverage": 1,
+      "v1_changes": 2134,
+      "v1_changes_per_min": 4742.22,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          5401
+        ],
+        [
+          "POSE_UNCERTAIN",
+          5132
+        ],
+        [
+          "ANGLE_RANGE",
+          269
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB07",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 73,
+      "frames": 14601,
+      "v1_coverage": 1,
+      "v1_changes": 20,
+      "v1_changes_per_min": 16.44,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "POSE_UNCERTAIN",
+          14601
+        ],
+        [
+          "PRESSURE_MISSING",
+          14601
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB07",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 15.5,
+      "frames": 3101,
+      "v1_coverage": 1,
+      "v1_changes": 240,
+      "v1_changes_per_min": 929.03,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3101
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2967
+        ],
+        [
+          "ANGLE_RANGE",
+          134
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB07",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 15,
+      "frames": 3001,
+      "v1_coverage": 1,
+      "v1_changes": 206,
+      "v1_changes_per_min": 824,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3001
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2950
+        ],
+        [
+          "ANGLE_RANGE",
+          51
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB08",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 84,
+      "frames": 16801,
+      "v1_coverage": 1,
+      "v1_changes": 3952,
+      "v1_changes_per_min": 2822.86,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          16801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          15108
+        ],
+        [
+          "ANGLE_RANGE",
+          1693
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB08",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 20,
+      "frames": 4001,
+      "v1_coverage": 1,
+      "v1_changes": 1366,
+      "v1_changes_per_min": 4098,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          4001
+        ],
+        [
+          "ANGLE_RANGE",
+          2018
+        ],
+        [
+          "POSE_UNCERTAIN",
+          1983
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB08",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 14,
+      "frames": 2801,
+      "v1_coverage": 1,
+      "v1_changes": 894,
+      "v1_changes_per_min": 3831.43,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          2801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2276
+        ],
+        [
+          "ANGLE_RANGE",
+          525
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB09",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 89,
+      "frames": 17801,
+      "v1_coverage": 1,
+      "v1_changes": 2702,
+      "v1_changes_per_min": 1821.57,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          17801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          14185
+        ],
+        [
+          "ANGLE_RANGE",
+          3616
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB09",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 17,
+      "frames": 3401,
+      "v1_coverage": 1,
+      "v1_changes": 150,
+      "v1_changes_per_min": 529.41,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3401
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2114
+        ],
+        [
+          "ANGLE_RANGE",
+          1287
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB09",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 15,
+      "frames": 3001,
+      "v1_coverage": 1,
+      "v1_changes": 314,
+      "v1_changes_per_min": 1256,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3001
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2905
+        ],
+        [
+          "ANGLE_RANGE",
+          96
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB10",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 59,
+      "frames": 11801,
+      "v1_coverage": 1,
+      "v1_changes": 756,
+      "v1_changes_per_min": 768.81,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          11801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          11658
+        ],
+        [
+          "ANGLE_RANGE",
+          143
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB10",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 13,
+      "frames": 2601,
+      "v1_coverage": 1,
+      "v1_changes": 654,
+      "v1_changes_per_min": 3018.46,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          2601
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2451
+        ],
+        [
+          "ANGLE_RANGE",
+          150
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB10",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 15,
+      "frames": 3001,
+      "v1_coverage": 1,
+      "v1_changes": 976,
+      "v1_changes_per_min": 3904,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3001
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2463
+        ],
+        [
+          "ANGLE_RANGE",
+          538
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB11",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 81,
+      "frames": 16201,
+      "v1_coverage": 1,
+      "v1_changes": 114,
+      "v1_changes_per_min": 84.44,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "POSE_UNCERTAIN",
+          16201
+        ],
+        [
+          "PRESSURE_MISSING",
+          16201
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB11",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 18,
+      "frames": 3601,
+      "v1_coverage": 1,
+      "v1_changes": 466,
+      "v1_changes_per_min": 1553.33,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3601
+        ],
+        [
+          "POSE_UNCERTAIN",
+          3105
+        ],
+        [
+          "ANGLE_RANGE",
+          496
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB11",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 16,
+      "frames": 3201,
+      "v1_coverage": 1,
+      "v1_changes": 784,
+      "v1_changes_per_min": 2940,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3201
+        ],
+        [
+          "POSE_UNCERTAIN",
+          3197
+        ],
+        [
+          "ANGLE_RANGE",
+          4
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB12",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 61,
+      "frames": 12201,
+      "v1_coverage": 1,
+      "v1_changes": 842,
+      "v1_changes_per_min": 828.2,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "POSE_UNCERTAIN",
+          12201
+        ],
+        [
+          "PRESSURE_MISSING",
+          12201
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB12",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 12,
+      "frames": 2401,
+      "v1_coverage": 1,
+      "v1_changes": 210,
+      "v1_changes_per_min": 1050,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          2401
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2062
+        ],
+        [
+          "ANGLE_RANGE",
+          339
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB12",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 14,
+      "frames": 2801,
+      "v1_coverage": 1,
+      "v1_changes": 86,
+      "v1_changes_per_min": 368.57,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          2801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2733
+        ],
+        [
+          "ANGLE_RANGE",
+          68
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB13",
+      "trial_id": "sit_to_stand_1_short-noarm",
+      "activity_group": "sit_to_stand",
+      "loading": "bodyweight_short_noarm",
+      "split": "holdout",
+      "duration_s": 66,
+      "frames": 13201,
+      "v1_coverage": 1,
+      "v1_changes": 610,
+      "v1_changes_per_min": 554.55,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          13201
+        ],
+        [
+          "POSE_UNCERTAIN",
+          12123
+        ],
+        [
+          "ANGLE_RANGE",
+          1078
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB13",
+      "trial_id": "squats_1_0lbs",
+      "activity_group": "squats",
+      "loading": "0lbs",
+      "split": "holdout",
+      "duration_s": 19,
+      "frames": 3801,
+      "v1_coverage": 1,
+      "v1_changes": 282,
+      "v1_changes_per_min": 890.53,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          3801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          2937
+        ],
+        [
+          "ANGLE_RANGE",
+          864
+        ]
+      ]
+    },
+    {
+      "subject_id": "AB13",
+      "trial_id": "squats_1_25lbs",
+      "activity_group": "squats",
+      "loading": "25lbs",
+      "split": "holdout",
+      "duration_s": 29,
+      "frames": 5801,
+      "v1_coverage": 1,
+      "v1_changes": 2146,
+      "v1_changes_per_min": 4440,
+      "v1_violations": 0,
+      "v1_common_coverage": 0,
+      "v1_common_abstention": 1,
+      "v1_common_violations": 0,
+      "v2_coverage": 0,
+      "v2_abstention": 1,
+      "v2_violations": 0,
+      "v2_top_reasons": [
+        [
+          "PRESSURE_MISSING",
+          5801
+        ],
+        [
+          "POSE_UNCERTAIN",
+          3846
+        ],
+        [
+          "ANGLE_RANGE",
+          1955
+        ]
+      ]
+    }
+  ]
+}
