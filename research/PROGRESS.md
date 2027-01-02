@@ -1,5 +1,9 @@
 # Research progress on main
 
+## Phase 05D · Research V2 handoff
+[Delivery and portfolio index](phase-05/ARCHIVE.md) · [Release](https://github.com/Bruce666-ppp/KneeUp/releases/tag/research-v2.0.0) · [Results](https://bruce666-ppp.github.io/KneeUp/lab/research.html#results)
+Release preparation dbb0df1 follows 42f85b3 and 98184d2. Resolve research-v2.0.0 for the exact archive commit. The earlier handoff entries below describe historical states. Follow the release audit for corrected citations and limitations. Follow-up research would require full-rate event traces, separate validation data or a separately approved hardware study. No further model tuning is part of this release.
+
 ## Phase 04A and 04B · 2027-01-02
 
 - Phase 03 history retained. 999aecf checkpoint, 131742c benchmarks, 658b835 dashboard, b2322d9 navigation. Fast-forward from f126760 to b2322d9 pushed to main. Research branch retained.
