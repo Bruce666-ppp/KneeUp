@@ -32,3 +32,6 @@ Verified protocol and frozen file hashes, paired estimates and article metadata.
 
 ## Phase 05B · platform
 05A committed as 42f85b3. Bilingual guide, direct #results route, audited report, statistics and selected motion downloads. Both Chrome widths passed download content checks. Verified 38 local link targets after adding the subtitle MIME type to the preview server. Product page icons reuse the existing logo.
+
+## Phase 05C · release checks
+05B committed as 98184d2. Build, QR, 110 engine and 30 Lab tests passed, plus 6 converter fixture tests. Two raw CSV integration cases were not repeated. The analysis ZIP extracted and regenerated the estimates offline. Chrome checked home, apps, demo, 3D, Lab and research at 390 and 1366 pixels. External design domain returned NXDOMAIN, so credit remains as text. The archive resolver timed out locally. DataCite metadata and licence were accessible. Release tag research-v2.0.0 runs a separate verification job before GitHub Release creation. Pages remains on dual-pages.

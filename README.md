@@ -8,6 +8,12 @@ KneeUp is a pneumatic knee wearable prototype that explores physical feedback fo
 
 This is a static HTML/CSS/ES-module website. No installation, build step, backend or API key is required for deployment. Three.js, Draco, Chart.js, MediaPipe runtime/model files and the original CAD GLB are included.
 
+## Research V2
+
+[Release and analysis package](https://github.com/Bruce666-ppp/KneeUp/releases/tag/research-v2.0.0) · [Study results](https://bruce666-ppp.github.io/KneeUp/lab/research.html#results) · [Delivery index](research/phase-05/ARCHIVE.md)
+
+研究版提供 36 次运动试验回放、三个算法对照、12 个场景、受试者层面统计区间及中英文说明。详见[研究审计](research/phase-05/AUDIT.md)。
+
 ## Pages
 
 | Entry | Contents |
@@ -28,10 +34,7 @@ Calculations, thresholds, scenario keys, storage namespaces, JSON schemas, simul
 
 Destination: [Bruce666-ppp/KneeUp](https://github.com/Bruce666-ppp/KneeUp).
 
-1. Put this folder's contents at the root of `main`. Keep `index.html`, `.nojekyll`, `css/`, `js/`, `assets/`, `vendor/` and `meniscus/` together.
-2. In **Settings → Pages → Build and deployment**, select **Deploy from a branch**.
-3. Choose **main** and **/ (root)**, then Save.
-4. Wait for the deployment and open the URL GitHub displays.
+The active GitHub Actions workflow in [.github/workflows/dual-pages.yml](.github/workflows/dual-pages.yml) publishes main at the root and the preserved research-v2 branch under /research-v2/. Keep Pages configured for GitHub Actions. The research-v2.0.0 release tag is separate from that legacy branch.
 
 `site.config.json` defines the official public URL. The checked-in website QR, visitor link, sharing metadata, presentation links and launch link are generated from it. After an address change, run `npm ci`, `npm run build`, and `npm test`, then commit the generated files with the config change. GitHub Pages serves those static files from `main`; it needs no npm build step.
 

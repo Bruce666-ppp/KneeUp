@@ -1,0 +1,49 @@
+name: KneeUp Research V2 release
+on:
+  push:
+    tags: [research-v2.0.0]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check published estimates and files
+        run: |
+          node scripts/phase04.mjs
+          node scripts/audit-research.mjs
+          git diff --exit-code -- research/phase-04 data/benchmark
+          node --test lab/test.mjs lab/test-phase03a.mjs
+          git archive --format=zip --output=KneeUp-Research-V2.zip HEAD research data scripts lab js/ai
+          sha256sum KneeUp-Research-V2.zip > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-package
+          path: |
+            KneeUp-Research-V2.zip
+            SHA256SUMS.txt
+            research/phase-05/RELEASE.md
+            research/phase-04/stats.csv
+            research/phase-04/Manuscript_EN.md
+            data/benchmark/phase04.svg
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: research-package
+      - name: Publish verified research package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS.txt
+          gh release create research-v2.0.0 --verify-tag --repo "$GITHUB_REPOSITORY" --title "KneeUp Research V2" --notes-file research/phase-05/RELEASE.md KneeUp-Research-V2.zip SHA256SUMS.txt research/phase-04/stats.csv research/phase-04/Manuscript_EN.md data/benchmark/phase04.svg
