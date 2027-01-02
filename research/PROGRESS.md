@@ -26,4 +26,3 @@ Open items: online preview, camera check of the older Lab page, rerun of the 03A
 
 Local preview: `node lab/serve.mjs`, then open /lab/research.html.
 Do not change frozen models or thresholds. The former branch hold was superseded by the Phase 04 merge request.
-
