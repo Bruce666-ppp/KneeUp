@@ -14,19 +14,19 @@
 <body>
 <header class="nav">
   <div class="nav-inner">
-      <a class="nav-logo" href="https://bruce666-ppp.github.io/KneeUp/"><img src="../assets/logo-en.svg" alt="KneeUp home"></a>
+      <a class="nav-logo" href="../"><img src="../assets/logo-en.svg" alt="KneeUp home"></a>
     <nav class="nav-links" aria-label="Main navigation">
       <button class="nav-toggle" aria-controls="site-menu" aria-expanded="false">Menu</button>
       <a class="nav-compact" aria-current="page" href="./research.html">Research Lab</a>
       <div class="nav-menu" id="site-menu">
-        <a href="../">Preview Home</a>
-        <a href="https://bruce666-ppp.github.io/KneeUp/#lab">3D Laboratory</a>
+        <a href="../">KneeUp Home</a>
+        <a href="../#lab">3D Laboratory</a>
         <a class="research-link" aria-current="page" href="./research.html">Research Lab</a>
-        <a href="https://bruce666-ppp.github.io/KneeUp/#apps">App Ecosystem</a>
-        <a href="https://bruce666-ppp.github.io/KneeUp/#live">Live Demo</a>
-        <a href="https://bruce666-ppp.github.io/KneeUp/apps.html#/patient">Patient</a>
-        <a href="https://bruce666-ppp.github.io/KneeUp/apps.html#/coach">Coach</a>
-        <a class="nav-cta" href="https://bruce666-ppp.github.io/KneeUp/3d.html">Open 3D Viewer</a>
+        <a href="../#apps">App Ecosystem</a>
+        <a href="../#live">Live Demo</a>
+        <a href="../apps.html#/patient">Patient</a>
+        <a href="../apps.html#/coach">Coach</a>
+        <a class="nav-cta" href="../3d.html">Open 3D Viewer</a>
       </div>
     </nav>
   </div>
@@ -34,7 +34,7 @@
 <main>
   <div class="intro">
     <div>
-      <a class="back" href="../">← Preview Home</a>
+      <a class="back" href="../">← KneeUp Home</a>
       <h1>Dataset &amp; Results</h1>
       <p>Replay public motion trials from 12 subjects, test synthetic sensor faults and read the benchmark results.</p>
     </div>
@@ -43,6 +43,17 @@
       <p>Levels are software values only. No pump or brace is connected.</p>
     </div>
   </div>
+  <details class="panel research-guide" open>
+    <summary>Research V2 · Study guide / 研究说明</summary>
+    <p>Start with motion replay, then compare the same rules under simulated faults. Research Results shows the 200 Hz estimates and participant intervals. The 50 Hz player is a visual check.</p>
+    <p lang="zh-Hans">12 人、36 次真实运动试验。回放为 50 Hz，统计采用 200 Hz 原实验汇总。仅用运动数据时，V1 持续输出，两种需要传感器的模型全程弃权。合成置信度与虚拟压力仅用于仿真，未验证硬件或临床效果。</p>
+    <div class="downloads">
+      <a class="btn btn-ghost" href="../research/phase-04/Manuscript_EN.md" download>Paper · 英文稿 ↓</a>
+      <a class="btn btn-ghost" href="https://github.com/Bruce666-ppp/KneeUp/blob/main/research/phase-04/README.md">Reproduce · 复现</a>
+      <a class="btn btn-ghost" href="https://github.com/Bruce666-ppp/KneeUp/blob/main/research/phase-05/AUDIT.md">Audit · 审计</a>
+      <a class="btn btn-ghost" href="../research/phase-04/stats.csv" download>Statistics · 统计表 ↓</a>
+    </div>
+  </details>
   <div class="tabs" role="tablist">
     <button role="tab" data-tab="replay" aria-selected="true">Real Motion Replay</button>
     <button role="tab" data-tab="fault" aria-selected="false">Synthetic Fault Benchmark</button>
@@ -59,6 +70,8 @@
         <label>Trial<select id="trial"></select></label>
       </div>
       <dl id="meta"></dl>
+      <p class="credit">Adapted from <a href="https://doi.org/10.35090/gatech/70296">Scherpereel et al. (2023)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Converted angles, recomputed velocity, 50 Hz subset.</p>
+      <button class="btn btn-ghost" id="motion-download" disabled>Selected motion JSON · 当前试验 ↓</button>
     </section>
     <section class="panel synthetic" id="faultbar" hidden>
       <strong class="banner">SYNTHETIC SENSOR INPUTS</strong>

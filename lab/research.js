@@ -41,10 +41,18 @@ async function loadTrial(){
   stop()
   const mine=++token,t=index.trials.find(x=>x.id===$('trial').value)
   $('message').dataset.error='false';$('message').textContent='Loading trial…'
+  $('motion-download').disabled=true
   rows=[];inputs=[]
   const doc=await json(t.path.replace('data/benchmark/',''))
   if(mine!==token)return
   inputs=read(doc).inputs
+  $('motion-download').onclick=()=>{
+    const provenance={...doc.provenance,attribution:index.citation,
+      license_url:'https://creativecommons.org/licenses/by/4.0/',
+      adaptations:'Converted knee angles, recomputed velocity, selected channels, downsampled to 50 Hz. Citation corrected.'}
+    download(t.id+'-50Hz.json',JSON.stringify({...doc,provenance}),'application/json')
+  }
+  $('motion-download').disabled=false
   const meta=$('meta');meta.replaceChildren()
   for(const [k,v] of [['Data provenance',index.citation],['Dataset license',index.license.replaceAll('-',' ')+' (converted and downsampled)'],
     ['Available modalities',t.available.join(', ')],['Missing modalities',t.missing.join(', ')],
@@ -208,6 +216,9 @@ async function dashboard(){
   section('Subject estimates · 200 Hz',
     'Equal weight per subject. Exploratory two-sided t intervals. Synthetic contrasts are V2 minus V1 Common with virtual pressure. S02 coverage is only 17.5%.',
     ['Measure','People','Mean','95% CI'],effects.map((x,i)=>[labels[i],x.n,num(x.mean,2),num(x.low,2)+' to '+num(x.high,2)]))
+  const note=el('p','按受试者等权汇总，95% 区间为探索性估计。H3 获描述性支持，但限速会使一次跨档产生多帧变化。S01 中 V2 波动更大，S02 的波动降低伴随低覆盖率，S10 停止后未恢复。')
+  note.lang='zh-Hans'
+  info.append(note)
   const subjects=[...new Set(q.trials.map(t=>t.subject_id))]
   const of=s=>q.trials.filter(t=>t.subject_id===s),sum=(a,k)=>a.reduce((x,t)=>x+t[k],0)
   section('Subject Coverage',null,['Subject','Partition','Trials','Duration (s)','Frames'],subjects.map(s=>{const a=of(s);return[s,a[0].split,a.length,sum(a,'duration_s').toFixed(1),sum(a,'rows_200hz')]}))
@@ -215,7 +226,7 @@ async function dashboard(){
   section('Activity Distribution','Bars show recorded seconds.',['Activity','Trials','Duration (s)'],groups.map(([name,f])=>{const a=q.trials.filter(f),d=sum(a,'duration_s');return[name,a.length,bar(d,q.total_duration_s,d.toFixed(1))]}))
   section('Data Quality','Angles outside 0–180° come from knee extension past straight in the source kinematics. The gated models reject those frames.',['Subject','Trial','Missing angles','Outside 0–180°','Max L−R (°)','Over 350°/s'],q.trials.map(t=>[t.subject_id,t.trial_id,t.missing_left_angle+t.missing_right_angle,t.angle_oor_frames,t.asym_max_deg,t.speed_gt350_frames]))
   const pick=el('select');options(pick,c.scenarios.map(s=>s.scenario_id),id=>id+' '+SCENARIO_MAP[id].name);pick.setAttribute('aria-label','Scenario')
-  const s=section('Model Comparison, Decision Coverage and Abstention','200 Hz benchmark. Means over 12 subjects. S01–S11 use synthetic sensor inputs.')
+  const s=section('Model Comparison, Decision Coverage and Abstention','200 Hz benchmark. Means over 12 subjects. S01–S11 use synthetic sensor inputs. Abstention includes simulation stops.')
   const summary=el('table'),detail=el('table'),w1=el('div',null,'scroll'),w2=el('div',null,'scroll')
   w1.append(summary);w2.append(detail);s.append(pick,w1,el('h2','Subject-Level Statistics'),w2)
   const show=()=>{
@@ -226,9 +237,9 @@ async function dashboard(){
   pick.onchange=show;show()
   const reasons={}
   for(const t of b.trials)for(const [k,n] of t.v2_top_reasons)reasons[k]=(reasons[k]??0)+n
-  section('Abstention Analysis (real motion only)','V2 reason codes. Pose confidence and pressure are absent from this dataset, so V1 Common and V2 abstain on every frame.',['Reason','Frames','Share of frames'],Object.entries(reasons).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,n,bar(n,q.total_frames_200hz,pct(n/q.total_frames_200hz))]))
+  section('Abstention Analysis (real motion only)','Top recorded V2 reasons per trial. Pose confidence and pressure are absent from this dataset, so V1 Common and V2 abstain on every frame.',['Reason','Frames','Share of frames'],Object.entries(reasons).sort((a,b)=>b[1]-a[1]).map(([k,n])=>[k,n,bar(n,q.total_frames_200hz,pct(n/q.total_frames_200hz))]))
   const lat=(m,key,count)=>!m[key].applicable_runs?'Not applicable':`${m[key][count]}/${m[key].applicable_runs}`+(m[key].median==null?'':`, ${m[key].median.toFixed(0)} ms`)
-  section('Fault Response','Runs detected or recovered, with the median of subject means. V1 Original has no quality gate. “Not applicable” in S11 recovery or detection means no run qualified.',['Scenario','Model','Detected','Recovered'],c.scenarios.filter(x=>+x.scenario_id.slice(1)>3).flatMap(x=>['v1_common','v2'].map(k=>[x.scenario_id+' '+x.name,MODELS[k],lat(x.models[k],'detect_latency_ms','detected_runs'),lat(x.models[k],'recovery_latency_ms','recovered_runs')])))
+  section('Fault Response','Transitions and conditional recoveries, with median of subject means. A late transition can count after the gate reopens. See the audit for eligibility. V1 Original has no quality gate. “Not applicable” in S11 recovery or detection means no run qualified.',['Scenario','Model','Detected','Recovered'],c.scenarios.filter(x=>+x.scenario_id.slice(1)>3).flatMap(x=>['v1_common','v2'].map(k=>[x.scenario_id+' '+x.name,MODELS[k],lat(x.models[k],'detect_latency_ms','detected_runs'),lat(x.models[k],'recovery_latency_ms','recovered_runs')])))
   const limits=el('ul')
   for(const t of ['Motion is real; pressure and pose confidence in S01–S11 are synthetic.','No assistance labels exist, so no accuracy is reported.','Abstaining on every frame does not show that a model is safe or good.','V2 output moves more than V1 Common under nominal synthetic inputs.','Noise results depend on the 200 Hz sampling rate. In S11 global noise stops the gated models before the fault window.','Twelve subjects, two activity types. No clinical or hardware conclusions.'])limits.append(el('li',t))
   section('Research Limitations').append(limits)
@@ -255,5 +266,6 @@ try{
   index=await json('web_trial_index.json')
   options($('subject'),[...new Set(index.trials.map(t=>t.subject_id))])
   filter()
+  if(location.hash==='#results')show('results')
   await loadTrial()
 }catch(e){fail(e)}

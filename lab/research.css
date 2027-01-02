@@ -23,3 +23,8 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--carbon-700)
 .bar{display:inline-block;height:8px;background:var(--cobalt-300);border-radius:4px;margin-right:8px;vertical-align:middle}
 #results ul{margin:12px 0 0 18px;font-size:14px}
 @media(max-width:860px){#models{grid-template-columns:minmax(0,1fr)}}
+.research-guide summary{font-weight:600;cursor:pointer}
+.research-guide p,.credit,#results [lang]{line-height:1.65;margin:12px 0;font-size:14px}
+.credit a{text-decoration:underline}
+.research-guide .downloads{display:flex;flex-wrap:wrap;gap:10px}
+.research-guide a,#motion-download{max-width:100%;white-space:normal}

@@ -29,3 +29,6 @@ Do not change frozen models or thresholds. The former branch hold was superseded
 
 ## Phase 05A · release audit
 Verified protocol and frozen file hashes, paired estimates and article metadata. See [audit](phase-05/AUDIT.md) for corrected article 924, CC BY 4.0, partial H1 and detection eligibility caveat. No benchmark reruns.
+
+## Phase 05B · platform
+05A committed as 42f85b3. Bilingual guide, direct #results route, audited report, statistics and selected motion downloads. Both Chrome widths passed download content checks. Verified 38 local link targets after adding the subtitle MIME type to the preview server. Product page icons reuse the existing logo.
