@@ -184,16 +184,30 @@ function section(title,note,head,body){
 }
 async function dashboard(){
   if(results)return
-  results=Promise.all([json('dataset_quality_03b.json'),json('phase03b_results.json'),json('phase03c_results.json')])
-  let q,b,c
-  try{[q,b,c]=await results}catch(e){results=null;throw e}
+  results=Promise.all([json('dataset_quality_03b.json'),json('phase03b_results.json'),json('phase03c_results.json'),json('phase04.json')])
+  let q,b,c,d
+  try{[q,b,c,d]=await results}catch(e){results=null;throw e}
   const top=section('Dataset Overview',`${q.subject_count} subjects, ${q.trial_count_included} trials (${q.trial_count_excluded} excluded), ${q.total_duration_min} minutes, ${q.total_frames_200hz.toLocaleString('en')} frames at 200 Hz. ${q.dataset}, ${q.license}.`)
   const links=el('div',null,'downloads')
   const button=(label,fn)=>{const x=el('button',label,'btn btn-ghost');x.onclick=fn;links.append(x)}
-  button('Export Results JSON',()=>download('kneeup-phase03-results.json',JSON.stringify({dataset_quality:q,phase03b:b,phase03c:c},null,2),'application/json'))
+  button('Export Results JSON',()=>download('kneeup-phase04-results.json',JSON.stringify({dataset_quality:q,phase03b:b,phase03c:c,phase04:d},null,2),'application/json'))
   button('Export Fault Statistics CSV',()=>download('kneeup-phase03c-subject-statistics.csv',csv(c.subject_scenario_rows),'text/csv'))
   button('Export Trial Quality CSV',()=>download('kneeup-phase03b-trial-quality.csv',csv(q.trials),'text/csv'))
+  button('Export Paired Statistics CSV',()=>download('phase04.csv',csv(d.stats),'text/csv'))
   top.append(links)
+  const h=d.h3
+  const info=section('H3 · Asymmetry and V1 output',
+    h.positive200+'/36 real-motion trials showed output changes at 200 Hz. In a separate 50 Hz audit, '+h.steps50+' SI band changes produced '+h.targets50+' target changes. The cap can mask steps and rate limiting spreads changes across frames. These are simulated outputs. No hardware or clinical outcome was tested.')
+  const plot=el('img')
+  plot.src='../data/benchmark/phase04.svg'
+  plot.alt='Mean V1 changes per minute and paired differences with subject-level 95% intervals'
+  plot.style.width='100%'
+  info.append(plot)
+  const labels=['V1 changes/min','25 lb − 0 lb','Chair − 0 lb','Holdout V1 changes/min','S01 synthetic · variation/min','S02 synthetic · variation/min']
+  const effects=[...d.stats.slice(0,3),...d.stats.filter(x=>x.group==='holdout'||(['S01','S02'].includes(x.group)&&x.metric==='v2 minus v1_common total_variation_per_min'))]
+  section('Subject estimates · 200 Hz',
+    'Equal weight per subject. Exploratory two-sided t intervals. Synthetic contrasts are V2 minus V1 Common with virtual pressure. S02 coverage is only 17.5%.',
+    ['Measure','People','Mean','95% CI'],effects.map((x,i)=>[labels[i],x.n,num(x.mean,2),num(x.low,2)+' to '+num(x.high,2)]))
   const subjects=[...new Set(q.trials.map(t=>t.subject_id))]
   const of=s=>q.trials.filter(t=>t.subject_id===s),sum=(a,k)=>a.reduce((x,t)=>x+t[k],0)
   section('Subject Coverage',null,['Subject','Partition','Trials','Duration (s)','Frames'],subjects.map(s=>{const a=of(s);return[s,a[0].split,a.length,sum(a,'duration_s').toFixed(1),sum(a,'rows_200hz')]}))

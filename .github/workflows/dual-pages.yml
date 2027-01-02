@@ -1,7 +1,7 @@
 name: Publish KneeUp and Research Lab
 on:
   push:
-    branches: [research-v2]
+    branches: [main, research-v2]
 
 permissions:
   contents: read
@@ -21,6 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
+          ref: research-v2
           path: research
           persist-credentials: false
       - name: Assemble and check both static sites

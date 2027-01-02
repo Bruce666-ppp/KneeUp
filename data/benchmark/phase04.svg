@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 218">
+<rect width="820" height="218" rx="12" fill="#f3f8fa"/>
+<g fill="#15374a" font-family="Arial,sans-serif" font-size="19">
+<text x="12" y="27" font-weight="bold">V1 output changes/min · 12 participants · mean and 95% CI</text>
+<path stroke="#cedde2" d="M282.8 40V181"/><text x="282.8" y="205" text-anchor="middle">-1500</text><path stroke="#cedde2" d="M377.3 40V181"/><text x="377.3" y="205" text-anchor="middle">-750</text><path stroke="#72878c" d="M471.8 40V181"/><text x="471.8" y="205" text-anchor="middle">0</text><path stroke="#cedde2" d="M566.3 40V181"/><text x="566.3" y="205" text-anchor="middle">750</text><path stroke="#cedde2" d="M660.8 40V181"/><text x="660.8" y="205" text-anchor="middle">1500</text><path stroke="#cedde2" d="M755.3 40V181"/><text x="755.3" y="205" text-anchor="middle">2250</text>
+<text x="12" y="72">V1 mean</text>
+  <path stroke="#087e78" stroke-width="4" d="M610.45704776 66H786.30678308"/>
+  <circle cx="698.38191542" cy="66" r="7" fill="#113b54"/><text x="12" y="118">25 lb − 0 lb</text>
+  <path stroke="#087e78" stroke-width="4" d="M443.71183556 112H674.6535248600001"/>
+  <circle cx="559.18267958" cy="112" r="7" fill="#113b54"/><text x="12" y="164">Chair − 0 lb</text>
+  <path stroke="#087e78" stroke-width="4" d="M257.96507995999997 158H472.25245087999997"/>
+  <circle cx="365.10876542" cy="158" r="7" fill="#113b54"/></g></svg>
