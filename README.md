@@ -53,3 +53,9 @@ Original internal test labels/comments are retained. See `docs/ENGLISH-LOCALISAT
 Complete current-site source: [KINGKAZMAX/kneeup-web](https://github.com/KINGKAZMAX/kneeup-web), commit `f505cf1378a072ddf6635b1be62a7798506d83e2`. The separately supplied [reference repository](https://github.com/KINGKAZMAX/kneeup-aix-origin-2026-vital) contains earlier project materials; its application differs from the current static showcase.
 
 The project owner states that the author authorised copying and modification. Original project, design and third-party credits are retained; no new licence is asserted for upstream assets. No changes were submitted to either KINGKAZMAX repository.
+
+## Research updates
+
+[Research Lab](https://bruce666-ppp.github.io/KneeUp/lab/research.html) · [Revised English manuscript](research/phase-04/Manuscript_EN.md) · [Reproduce Phase 04](research/phase-04/README.md) · [Progress](research/PROGRESS.md)
+
+The dashboard separates 12 participants' recorded motion from simulated confidence and virtual pressure. V1 changed in all 36 trials. Both gated models abstained on motion alone. Nominal simulated inputs produced higher variation in V2 than V1 Common. No hardware or clinical effectiveness was evaluated in this analysis.
