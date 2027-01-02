@@ -2,7 +2,7 @@
 
 ## Selected Dataset & Trial
 - **Dataset:** *A Human Lower-Limb Biomechanics and Wearable Sensors Dataset During Cyclic and Non-Cyclic Activities*
-- **Citation:** Scherpereel, K., Molinaro, D., Inan, O., Shepherd, M., & Young, A. (2023). *Scientific Data*, 10, 932. https://doi.org/10.1038/s41597-023-02840-6
+- **Citation:** Scherpereel, K., Molinaro, D., Inan, O., Shepherd, M., & Young, A. (2023). *Scientific Data*, 10, 924. https://doi.org/10.1038/s41597-023-02840-6
 - **Archive DOI:** https://doi.org/10.35090/gatech/70296 (SMARTech handle `1853/70296`)
 - **Archive bitstream:** `ProcessedData.zip` (`13,378,286,332` bytes, repository MD5 `3d8e5dbd208da9c0030c6d117e2e33a1`)
 - **Bitstream download URL:** `https://repository.gatech.edu/server/api/core/bitstreams/03f9679f-28ce-4d8b-b195-4b3b1aa4adc9/content`

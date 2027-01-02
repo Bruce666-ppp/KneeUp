@@ -17,7 +17,7 @@ We examined whether motion alone can drive changes in an assistance display, and
 
 **Data and conversion.** Scherpereel et al. [1,2] supplied optical-motion-derived OpenSim kinematics. Phase 03A checked the AB01 unloaded squat (2,501 samples, 12.50 s), recorded file checksums and verified repeatable conversion. Interior angle in degrees equals 180 plus the signed source angle. The pipeline recomputed velocity and preserved missing channels. Ground reaction force cannot substitute for chamber pressure. Binary activity flags delimit activity and supply no four-phase labels.
 
-Phase 03B included one unloaded squat trial, one 25 lb squat trial and one short, no-arm sit-to-stand trial per person. AB04 was absent from the archive. All 36 selected trials passed inclusion checks. AB01–03 and AB05 formed the prior-inspection group. AB06–13 formed the holdout group. The rules were frozen and involved no fitting.
+Phase 03B included one unloaded squat trial, one 25 lb squat trial and one short, no-arm sit-to-stand trial per person. AB04 was absent from the archive. All 36 selected trials passed inclusion checks. AB01–03 and AB05 formed the prior-inspection group. AB06–13 formed the holdout group. The rules were frozen and involved no fitting. H1 remains partially verified because full-cohort repeat conversion hashes were unavailable.
 
 **Figure 1. Data flow and model boundaries**
 
@@ -68,7 +68,7 @@ All 36 playback trials contained SI band and target changes. At 50 Hz, 958 band 
 | S01 nominal | 87.3% | 67.0 | 212.0 | 145.04 (121.49 to 168.59) |
 | S02 low noise | 17.5% | 7.2 | 4.6 | −2.58 (−5.02 to −0.14) |
 
-The [complete scenario report](../phase-03c/06_Results.md) shows failures obscured by averages. In S03 and S11 gated coverage rounded to 0.0%. S11 noise had already interrupted decisions before the fault window. S10 latched a stop, with zero recoveries in 36 runs. S05 detected 31 of 36 pressure losses. These failures remain in the reported results.
+The [complete scenario report](../phase-03c/06_Results.md) shows failures obscured by averages. In S03 and S11 gated coverage rounded to 0.0%. S11 noise had already interrupted decisions before the fault window. S10 latched a stop, with zero recoveries in 36 runs. S05 recorded a qualifying transition in 31 of 36 runs. The implementation can count a later transition after an inactive gate reopens. The [audit](../phase-05/AUDIT.md) explains the discrepancy with protocol eligibility. These failures remain in the reported results.
 
 ### 4. Discussion
 
@@ -84,7 +84,7 @@ The benchmark shows when KneeUp changes a displayed level and when its rules wit
 
 ### Sources and reproducibility
 
-1. Scherpereel K, Molinaro D, Inan O, Shepherd M, Young A. A human lower-limb biomechanics and wearable sensors dataset during cyclic and non-cyclic activities. Scientific Data 10, 932 (2023). [Article](https://doi.org/10.1038/s41597-023-02840-6).
+1. Scherpereel K, Molinaro D, Inan O, Shepherd M, Young A. A human lower-limb biomechanics and wearable sensors dataset during cyclic and non-cyclic activities. Scientific Data 10, 924 (2023). [Article](https://doi.org/10.1038/s41597-023-02840-6).
 2. Scherpereel et al. [Georgia Tech archive](https://doi.org/10.35090/gatech/70296). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Conversion and attribution](../../data/benchmark/README.md).
 3. KneeUp for Self-Directed Knee Exercise, project manuscript V1, sections 5–7. Historical prototype and message replay evidence only.
 

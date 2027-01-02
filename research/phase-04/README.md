@@ -4,6 +4,7 @@ Use Node 22.18+ or 24+ from the repository root. No dataset download, model fitt
 
 ~~~sh
 node scripts/phase04.mjs
+node scripts/audit-research.mjs
 git diff --exit-code -- research/phase-04 data/benchmark/phase04.json data/benchmark/phase04.svg
 npm ci
 npm run build

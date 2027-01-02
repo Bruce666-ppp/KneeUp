@@ -399,7 +399,7 @@ def main() -> int:
             "paper_doi": "10.1038/s41597-023-02840-6",
             "archive_doi": "10.35090/gatech/70296",
             "license": "CC-BY-4.0",
-            "citation": "Scherpereel, K., Molinaro, D., Inan, O., Shepherd, M., & Young, A. (2023). Scientific Data, 10, 932. https://doi.org/10.1038/s41597-023-02840-6",
+            "citation": "Scherpereel, K., Molinaro, D., Inan, O., Shepherd, M., & Young, A. (2023). Scientific Data, 10, 924. https://doi.org/10.1038/s41597-023-02840-6",
             "subject_count": summary_quality["subject_count"],
             "trial_count": summary_quality["trial_count_included"],
             "total_duration_s": summary_quality["total_duration_s"],

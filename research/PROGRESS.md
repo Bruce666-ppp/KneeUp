@@ -26,3 +26,6 @@ Open items: online preview, camera check of the older Lab page, rerun of the 03A
 
 Local preview: `node lab/serve.mjs`, then open /lab/research.html.
 Do not change frozen models or thresholds. The former branch hold was superseded by the Phase 04 merge request.
+
+## Phase 05A · release audit
+Verified protocol and frozen file hashes, paired estimates and article metadata. See [audit](phase-05/AUDIT.md) for corrected article 924, CC BY 4.0, partial H1 and detection eligibility caveat. No benchmark reruns.

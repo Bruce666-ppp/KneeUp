@@ -1,6 +1,6 @@
 # Derived benchmark data
 
-Derived from Scherpereel et al. (2023), *Scientific Data* 10, 932, https://doi.org/10.1038/s41597-023-02840-6 (archive https://doi.org/10.35090/gatech/70296), licensed CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
+Derived from Scherpereel et al. (2023), *Scientific Data* 10, 924, https://doi.org/10.1038/s41597-023-02840-6 (archive https://doi.org/10.35090/gatech/70296), licensed CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/).
 
 Changes made: knee angles converted to the KneeUp interior convention (180 + OpenSim IK angle), angular velocity recomputed, unused channels removed, replay copies downsampled from 200 Hz to 50 Hz.
 
